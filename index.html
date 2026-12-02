@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GTM Container Parser</title>
+<title>GTM Viewer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='3' fill='%23161d2e'/%3E%3Ccircle cx='8' cy='12' r='2.6' fill='%23c85311'/%3E%3Cpath d='M11 12h6' stroke='%239aa3b2' stroke-width='1.4'/%3E%3Ccircle cx='18' cy='12' r='1.6' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -223,14 +223,87 @@ pre.code{margin:0;background:var(--code-bg);color:var(--code-ink);padding:13px 1
 .empty{padding:34px 10px;text-align:center;color:var(--faint);font:13px var(--mono)}
 footer.app{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font:11.5px var(--mono);color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media print{.toolbar,.masthead,#inputPanel,footer.app{display:none!important}.card .card-b{display:block}.view{display:block!important}body{background:#fff}}
+
+/* Viewer v2 */
+:root{--paper:#f5f7fb;--panel:#fff;--panel2:#f8fafc;--ink:#17243a;--muted:#526176;--faint:#65748a;--line:#dce3ed;--line2:#e9eef5;--acc:#245cda;--acc-bg:#edf3ff;--fire:#245cda;--fire-bg:#edf3ff;--r:9px;--disp:system-ui,-apple-system,"Segoe UI",sans-serif}
+.masthead{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.masthead-in{max-width:1480px;align-items:center;padding:16px 28px}
+.brand h1{text-transform:none;letter-spacing:-.04em;font-size:23px}
+.brand p{font:13px var(--body);color:var(--muted)}
+.stamp .cid,.stamp .meta b{color:var(--ink)}.stamp .meta{color:var(--muted);border-color:var(--line)}
+.seal{width:auto;height:auto;transform:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink)!important}.seal b{font-size:17px}
+.wrap{max-width:1480px;padding:26px 28px 60px}
+#inputPanel{max-width:780px;margin:42px auto 0}
+.intro h2{font-size:30px;letter-spacing:-.035em}.intro p{font-size:15px;line-height:1.55}
+.input-grid{display:block}.slot{padding:24px;box-shadow:0 6px 24px #17243a08}
+.slot h3{font-size:15px;letter-spacing:0;text-transform:none}.slot .sub{font-size:14px}
+.source-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:20px;flex-wrap:wrap}
+.source-tab{padding:11px 15px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-weight:600}
+.source-tab[aria-pressed="true"]{color:var(--acc);border-bottom-color:var(--acc)}
+.source-pane[hidden]{display:none!important}.field{font:14px var(--body);padding:12px}
+.input-action{display:flex;gap:9px;align-items:center}.input-action .field{flex:1;min-width:0}
+.btn{background:var(--acc);border-color:var(--acc);font:600 13px var(--body);letter-spacing:0;padding:10px 15px;white-space:nowrap}
+.btn:hover{background:#1947b3}.btn.ghost{color:var(--muted);border-color:var(--line);background:#fff}.btn.ghost:hover{background:var(--panel2)}
+.privacy{font:12px/1.6 var(--body)}
+.toolbar{padding-top:12px}.toolbar .bar{gap:8px}.tabs{gap:12px}
+.tab{border:0;background:transparent;padding:12px 9px;font:600 14px var(--body);letter-spacing:0;text-transform:none}
+.tab.on{background:transparent;color:var(--acc)}.tab.on::after{background:var(--acc);height:3px}
+.search{max-width:500px}.search input{padding:10px 12px 10px 30px;font:14px var(--body)}
+.search::before{top:10px}.controls{font:13px var(--body);gap:16px}.controls select{font:13px var(--body);padding:8px}
+.tile{border-radius:10px;padding:18px 20px}.tile .v{font:700 29px var(--body)}.tile .l{font:13px var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
+.panelbox{padding:19px 21px}.panelbox h3{font:650 15px var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
+.card{margin:0;border-radius:0;border-bottom:0}.card:first-of-type{border-radius:9px 9px 0 0}.card:last-child{border-bottom:1px solid var(--line);border-radius:0 0 9px 9px}
+.card-h{padding:12px 15px;gap:9px;min-height:57px}.card .nm{font:600 14px var(--body);min-width:180px;flex:1 1 270px;overflow-wrap:anywhere}
+.card .idx{min-width:35px}.card-b{padding:18px 22px}.tbadge,.sbadge{letter-spacing:0;font:600 11px var(--body);border-radius:5px;text-transform:none}
+.row-preview{display:block;font:12px/1.45 var(--body);color:var(--muted);margin-top:3px;font-weight:400}
+.sect>h4,.wire .wl{font:600 12px var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}.wire .wl::after,.wirechips .chip::after{display:none}
+.wirechips{padding-left:0}.wire{grid-template-columns:125px 1fr}.kv{font:13px/1.5 var(--body)}.kv td:first-child{white-space:normal;width:200px}
+.chip{font:12px var(--body);border-radius:5px}.issue .ih b{font:650 14px var(--body)}.issue .rec::before{font:600 11px var(--body);letter-spacing:0}
+.export-menu{position:relative}.export-menu summary{cursor:pointer;list-style:none}.export-menu summary::-webkit-details-marker{display:none}.export-items{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:grid;min-width:180px;padding:7px;gap:5px;background:white;border:1px solid var(--line);border-radius:9px;box-shadow:0 8px 24px #17243a20}
+.export-items .btn{text-align:left}.status:empty{display:none}
+@media(max-width:600px){.wrap,.masthead-in{padding-left:15px;padding-right:15px}#inputPanel{margin-top:15px}.slot{padding:17px}.intro h2{font-size:24px}.input-action{flex-wrap:wrap}.input-action .field{flex-basis:100%}.card .nm{min-width:0;flex-basis:70%}.wire{grid-template-columns:1fr}.kv td:first-child{width:37%}.bars .bar-row{grid-template-columns:minmax(0,1.3fr) 1fr 30px}.tabs{gap:2px}.tab{padding:10px 6px}}
+
+
+/* Inspector: independent scroll, no inline expansion or horizontal overflow. */
+body{overflow-x:hidden}.wrap{max-width:1440px}.card{overflow:visible}.card-h{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(110px,180px) 20px;gap:12px;width:100%;border:0;background:transparent;text-align:left;color:var(--ink);font:inherit;align-items:center;padding:13px 15px}
+.card-h:hover{background:#edf3ff}.card-h:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}.card .nm{min-width:0;font:600 14px/1.45 var(--body);overflow-wrap:anywhere}.card .nm .gen{color:var(--ink);font-style:normal;font-weight:600}.card .nm .row-preview{font-weight:400}.card .nm .row-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}.card-h>.idx{overflow-wrap:anywhere;min-width:0}.card-h>.tbadge{justify-self:start;white-space:normal;overflow-wrap:anywhere}.card-h>.caret{justify-self:end;font-size:18px}.card-h .sbadge{white-space:normal;overflow-wrap:anywhere}
+.list-heading{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(110px,180px) 20px;gap:12px;padding:8px 15px;color:var(--muted);font:600 11px var(--body);text-transform:uppercase;letter-spacing:.04em}
+#inspector{position:fixed;inset:0 0 0 auto;margin:0;width:min(820px,96vw);max-width:100vw;height:100dvh;max-height:100dvh;padding:0;border:0;border-left:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:-12px 0 48px #14233b30;overflow:hidden}
+#inspector[open]{display:flex;flex-direction:column;animation:slideInspector .2s ease-out}#inspector.wide{width:100vw}
+#inspector::backdrop{background:#14233b50} @keyframes slideInspector{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.inspector-top{padding:18px 24px 16px;border-bottom:1px solid var(--line);flex:none;background:#fff}.inspector-actions{display:flex;align-items:center;gap:8px;margin-bottom:12px}.inspector-actions .spacer{flex:1}
+.inspector-kicker{font:600 11px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+#inspectorTitle{font:650 22px/1.3 var(--body);margin:0 0 8px;overflow-wrap:anywhere}#inspectorMeta{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#inspectorBody{flex:1;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;padding:0 24px 32px;overscroll-behavior:contain}
+#inspectorBody .sect{margin:0;padding:17px 0;border-bottom:1px solid var(--line2)}#inspectorBody .sect>h4{font:650 14px var(--body);color:var(--ink);margin-bottom:10px}
+#inspectorBody .wire{grid-template-columns:110px minmax(0,1fr);padding:10px 0}#inspectorBody .wire:first-child{margin-top:10px}
+#inspectorBody .kv{table-layout:fixed}#inspectorBody .kv td:first-child{width:34%;overflow-wrap:anywhere}#inspectorBody .kv td:last-child{overflow-wrap:anywhere;word-break:normal}#inspectorBody .chip{max-width:100%;text-align:left}#inspectorBody .chip .t{white-space:normal;overflow-wrap:anywhere}#inspectorBody .wirechips{min-width:0}
+#inspectorBody .flagline{margin:16px 0}#inspectorBody .condlist li{overflow-wrap:anywhere}
+.codewrap{min-width:0;max-width:100%;border-radius:8px}.codewrap .codehead{gap:8px;flex-wrap:wrap;letter-spacing:0;font:12px var(--body);text-transform:none;color:#c5cddd;padding:9px 12px}.code-actions{display:flex;gap:7px;flex-wrap:wrap}
+pre.code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow-x:hidden;overflow-y:visible;max-height:none;min-width:0;max-width:100%;font:13px/1.65 var(--mono);padding:13px 12px;tab-size:2}
+.code-line{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:start;gap:8px}.line-no{text-align:right;color:#7f8a9e;user-select:none;pointer-events:none}.line-src{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;word-break:break-word}
+.code-note{font:12px var(--body);color:var(--muted);margin:7px 0 0}.codewrap .copy{font:600 11px var(--body);padding:5px 8px}
+.tag-filter{min-width:130px}.controls{gap:12px}.status{overflow-wrap:anywhere}.source-tabs .source-tab{flex:1}
+@media(max-width:600px){#inspector{width:100vw}.inspector-top{padding:14px 16px}#inspectorBody{padding:0 16px 20px}.card-h,.list-heading{grid-template-columns:45px minmax(0,1fr) 18px;gap:8px}.card-h>.tbadge{grid-column:2;grid-row:2}.card-h>.caret{grid-column:3;grid-row:1}.list-heading span:nth-child(3){display:none}#inspectorBody .wire{grid-template-columns:1fr}.code-line{grid-template-columns:2.2em minmax(0,1fr);gap:5px}pre.code{font-size:12px}}
+@media print{#inspector{display:none!important}.card-h{break-inside:avoid}.list-heading{display:none}}
+
+/* Optional vendor-specific review */
+.qc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.qc-top h2{margin:0 0 5px;font:650 21px var(--body)}.qc-top p{margin:0;color:var(--muted);max-width:740px;font-size:13px}
+.qc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.qc-grid .tile{min-width:0}.qc-grid .tile .l{line-height:1.35}
+.qc-inventory{display:grid;gap:8px}.qc-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 24px;gap:12px;align-items:start;text-align:left;width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--ink)}.qc-row:hover{border-color:var(--acc);background:#f8faff}.qc-row strong,.qc-row small,.qc-row span{overflow-wrap:anywhere;min-width:0}.qc-row small{display:block;color:var(--muted);font:12px/1.5 var(--body)}.qc-row .qc-fields{font:12px/1.5 var(--body);color:var(--muted)}
+.qc-rec{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:10px;background:#fff}.qc-rec h4{margin:0 0 6px;font:650 15px var(--body)}.qc-rec p{font-size:13px;margin:6px 0;color:var(--muted)}.qc-rec .qc-action{color:var(--ink);font-weight:500}.qc-rec .chipflow{margin-top:9px}
+.qc-note{font:12px/1.6 var(--body);color:var(--muted)}.qc-pcodes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.qc-pcodes code{background:var(--panel2);border:1px solid var(--line);padding:4px 8px;border-radius:5px;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:650px){.qc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qc-row{grid-template-columns:minmax(0,1fr) 16px}.qc-row .qc-fields{grid-column:1;grid-row:2}.qc-row .caret{grid-column:2;grid-row:1}}
 </style>
 </head>
 <body>
 <header class="masthead">
   <div class="masthead-in">
     <div class="brand">
-      <h1>GTM Container Parser<span class="dot">_</span></h1>
-      <p>tags &middot; triggers &middot; variables &middot; consent &middot; audit</p>
+      <h1>GTM Viewer</h1>
+      <p>Container inspection and audit</p>
     </div>
     <div class="stamp" id="stamp">
       <div class="cid"><small>Container</small><span id="stampId">&mdash;</span></div>
@@ -244,64 +317,50 @@ footer.app{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;fon
 
 <!-- ======================= INPUT ======================= -->
 <section id="inputPanel">
-  <div class="intro">
-    <h2>Decode any published Google Tag Manager container.</h2>
-    <p>Fetch a live container by ID, or paste the raw <code>gtm.js</code> source / a container export JSON. Everything is parsed locally in this page &mdash; nothing is uploaded anywhere.</p>
-  </div>
-  <div class="input-grid">
-    <div class="slot">
-      <h3><span class="k">01</span>Fetch by container ID</h3>
-      <p class="sub">Loads <span style="font-family:var(--mono)">googletagmanager.com/gtm.js?id=&hellip;</span> directly. If the browser blocks the cross-origin request, a fallback route appears below.</p>
-      <input class="field" id="cidInput" placeholder="GTM-XXXXXXX" spellcheck="false" autocomplete="off">
-      <div class="row">
-        <button class="btn" id="fetchBtn">Fetch &amp; parse</button>
-        <button class="btn ghost" id="demoBtn" title="Load a built-in sample container">Try demo container</button>
-      </div>
-      <div class="status" id="fetchStatus"></div>
-      <div class="hintbox" id="fetchHint">
-        <b>Manual route (30 seconds):</b>
-        <ol>
-          <li>Open <a id="hintUrl" href="#" target="_blank" rel="noopener">the gtm.js URL</a> in a new tab</li>
-          <li>Select all (<kbd>Ctrl/Cmd&nbsp;A</kbd>) and copy</li>
-          <li>Paste into the box on the right and hit <b>Parse</b></li>
-        </ol>
-      </div>
+  <div class="intro"><h2>Inspect a GTM container</h2><p>Discover tracking tags, triggers, variables and consent configurations in published GTM containers.</p></div>
+  <div class="slot">
+    <div class="source-tabs" aria-label="Input method">
+      <button class="source-tab" data-source="container" aria-pressed="true">Container ID</button>
+      <button class="source-tab" data-source="import" aria-pressed="false">Import source</button>
     </div>
-    <div class="slot">
-      <h3><span class="k">02</span>Paste source or export</h3>
-      <p class="sub">Accepts raw <b>gtm.js</b> contents (auto-extracts the data object) or a <b>GTM container export</b> (Admin &rarr; Export Container). Format is auto-detected.</p>
-      <textarea class="field" id="pasteInput" placeholder='var data = {"resource":{"version":"&hellip;"  &mdash;or&mdash;  {"exportFormatVersion": 2, "containerVersion": {&hellip;' spellcheck="false"></textarea>
-      <div class="row">
-        <button class="btn" id="parseBtn">Parse</button>
-        <input type="file" id="fileInput" accept=".js,.json,.txt" style="display:none">
-        <button class="btn ghost" id="fileBtn">Load file&hellip;</button>
-        <input class="field" id="cidOptional" placeholder="Container ID (optional)" style="flex:1;min-width:150px;max-width:220px" spellcheck="false">
-      </div>
+    <div class="source-pane" id="source-container">
+      <label for="cidInput"><b>Container ID</b></label><p class="sub">Load the published container from Google Tag Manager.</p>
+      <div class="input-action"><input class="field" id="cidInput" placeholder="GTM-XXXXXXX" spellcheck="false" autocomplete="off"><button class="btn" id="fetchBtn">Inspect container</button></div>
+      <div class="status" id="fetchStatus" role="status" aria-live="polite"></div>
+      <div class="hintbox" id="fetchHint"><b>Manual import</b><ol>
+      <li>Open <a id="hintUrl" href="#" target="_blank" rel="noopener noreferrer">the gtm.js URL</a>.</li><li>Copy the full source.</li><li><button class="btn ghost small" data-source="import">Open import</button> and paste the source.</li></ol></div>
+    </div>
+    <div class="source-pane" id="source-import" hidden>
+      <label for="pasteInput"><b>Container source or export</b></label><p class="sub">Paste raw gtm.js or import a GTM JSON export. Format is detected automatically.</p>
+      <textarea class="field" id="pasteInput" placeholder="Paste gtm.js or GTM JSON" spellcheck="false"></textarea>
+      <div class="row"><button class="btn" id="parseBtn">Inspect source</button><input type="file" id="fileInput" accept=".js,.json,.txt" hidden><button class="btn ghost" id="fileBtn">Load file</button><input class="field" id="cidOptional" aria-label="Optional container ID" placeholder="Container ID (optional)" style="flex:1;min-width:150px;max-width:220px" spellcheck="false"></div>
       <div class="status" id="parseStatus"></div>
     </div>
+    <div class="parse-error" id="parseError" role="alert"></div>
+    <div class="row"><button class="btn ghost small" id="demoBtn">Try demo container</button></div>
   </div>
-  <div class="parse-error" id="parseError"></div>
-  <p class="privacy"><b>Privacy:</b> parsing happens 100% in your browser. No container data leaves this page. The optional CORS-relay fetch only ever touches the public gtm.js file.</p>
+  <p class="privacy">Parsing and manual imports stay local. GTM ID lookup retrieves the public gtm.js source directly or through a public relay.</p>
 </section>
 
 <!-- ======================= WORKSPACE ======================= -->
 <section id="workspace">
   <div class="toolbar">
     <div class="bar">
-      <button class="btn ghost small" id="resetBtn">&larr; New container</button>
-      <div class="search"><input id="q" placeholder="filter entities&hellip;  (press / to focus)" autocomplete="off"></div>
+      <button class="btn ghost small" id="resetBtn">&larr; New inspection</button>
+      <div class="search"><input id="q" aria-label="Search entities" placeholder="Search tags, triggers, variables..." autocomplete="off"></div>
       <div class="spacer"></div>
-      <button class="btn small" id="exportReportBtn" title="Standalone HTML audit report">Export audit (HTML)</button>
-      <button class="btn ghost small" id="exportCsvBtn">Tags CSV</button>
-      <button class="btn ghost small" id="exportJsonBtn">JSON</button>
-      <button class="btn ghost small" id="printBtn">Print</button>
+      <details class="export-menu"><summary class="btn ghost small">Export ▾</summary><div class="export-items">
+      <button class="btn ghost small" id="exportReportBtn">Audit report (HTML)</button>
+      <button class="btn ghost small" id="exportCsvBtn">Tags (CSV)</button>
+      <button class="btn ghost small" id="exportJsonBtn">Parsed JSON</button>
+      <button class="btn ghost small" id="printBtn">Print</button></div></details>
     </div>
     <nav class="tabs" id="tabs">
       <button class="tab on" data-tab="overview">Overview</button>
       <button class="tab" data-tab="tags">Tags<span class="n" id="nTags"></span></button>
       <button class="tab" data-tab="triggers">Triggers<span class="n" id="nTriggers"></span></button>
       <button class="tab" data-tab="variables">Variables<span class="n" id="nVariables"></span></button>
-      <button class="tab" data-tab="audit">Audit<span class="n" id="nIssues"></span></button>
+      <button class="tab" data-tab="audit">Audit<span class="n" id="nIssues"></span></button><button class="tab" data-tab="quantcast">Quantcast<span class="n" id="nQC"></span></button>
     </nav>
   </div>
 
@@ -309,17 +368,17 @@ footer.app{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;fon
 
   <div class="view" id="view-tags">
     <div class="controls">
-      <select id="tagTypeFilter"><option value="">All tag types</option></select>
+      <select class="tag-filter" id="tagTypeFilter" aria-label="Tag type"><option value="">All tag types</option></select><select class="tag-filter" id="vendorFilter" aria-label="Vendor"><option value="">All vendors</option></select>
       <label><input type="checkbox" id="flaggedOnly"> flagged only</label>
       <label><input type="checkbox" id="showSystem"> show system listeners (<span id="sysCount">0</span>)</label>
       <span class="count-note" id="tagCount"></span>
     </div>
-    <div id="tagList"></div>
+    <div class="list-heading" aria-hidden="true"><span>ID</span><span>Tag / firing triggers</span><span>Type</span><span></span></div><div id="tagList"></div>
   </div>
 
   <div class="view" id="view-triggers">
     <div class="controls"><span class="count-note" id="trgCount"></span></div>
-    <div id="triggerList"></div>
+    <div class="list-heading" aria-hidden="true"><span>ID</span><span>Trigger / usage</span><span>Type</span><span></span></div><div id="triggerList"></div>
   </div>
 
   <div class="view" id="view-variables">
@@ -328,10 +387,10 @@ footer.app{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;fon
       <label><input type="checkbox" id="unusedOnly"> unused only</label>
       <span class="count-note" id="varCount"></span>
     </div>
-    <div id="variableList"></div>
+    <div class="list-heading" aria-hidden="true"><span>ID</span><span>Variable / usage</span><span>Type</span><span></span></div><div id="variableList"></div>
   </div>
 
-  <div class="view" id="view-audit"></div>
+  <div class="view" id="view-audit"></div><div class="view" id="view-quantcast"></div>
 </section>
 
 <footer class="app">
@@ -339,6 +398,14 @@ footer.app{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;fon
   <span id="footStamp"></span>
 </footer>
 </div>
+<dialog id="inspector" aria-labelledby="inspectorTitle">
+  <header class="inspector-top">
+    <div class="inspector-actions"><button type="button" class="btn ghost small" id="inspectorBack" disabled>← Back</button><span class="spacer"></span><button type="button" class="btn ghost small" id="inspectorWide" aria-pressed="false">Full width</button><button type="button" class="btn ghost small" id="inspectorClose" autofocus aria-label="Close inspector">Close ×</button></div>
+    <div class="inspector-kicker" id="inspectorKind"></div><h2 id="inspectorTitle"></h2><div id="inspectorMeta"></div>
+  </header>
+  <div id="inspectorBody"></div>
+</dialog>
+<script src="vendor/beautifier.min.js"></script>
 <script>
 'use strict';
 /* =====================================================================
@@ -1230,25 +1297,38 @@ function flagBadges(flags){
     return '<button type="button" class="sbadge s-'+f.sev+'" data-nav="audit" style="border:none" title="Open audit">'+esc(f.sev.toUpperCase()+' \u00b7 '+f.title)+'</button>';
   }).join('')+'</div>';
 }
+function formattedCode(code){
+  var raw=String(code.text||'');
+  try{
+    if(typeof beautifier==='undefined')return raw;
+    var opts={indent_size:2,indent_char:' ',wrap_line_length:100,preserve_newlines:true,max_preserve_newlines:2,indent_scripts:'normal',end_with_newline:false};
+    return code.lang==='js'?beautifier.js(raw,opts):beautifier.html(raw,opts);
+  }catch(err){return raw;}
+}
+function codeLines(code,raw){
+  var src=raw?String(code.text||''):formattedCode(code);
+  var highlighted=code.lang==='js'?highlightJS(src):highlightHTML(src);
+  // Preserve highlighting across line boundaries, without embedding unbalanced spans.
+  var lines=highlighted.split('\n'), active=null;
+  return lines.map(function(line,i){
+    var prefix=active?'<span class="'+active+'">':'';
+    var tokens=line.match(/<span class="[^"]+">|<\/span>/g)||[];
+    tokens.forEach(function(token){active=token.indexOf('</')===0?null:token.match(/class="([^"]+)"/)[1];});
+    return '<span class="code-line"><span class="line-no" aria-hidden="true">'+(i+1)+'</span><span class="line-src">'+prefix+line+(active?'</span>':'')+(line?'':' ')+'</span></span>';
+  }).join('');
+}
 function codeBlock(code, entId){
-  var body=code.lang==='js'?highlightJS(code.text):highlightHTML(code.text);
-  return '<div class="codewrap"><div class="codehead"><span>'+(code.lang==='js'?'custom javascript':'custom html')
-    +' \u00b7 '+code.text.length+' chars</span><button type="button" class="copy" data-copy="'+entId+'">copy</button></div>'
-    +'<pre class="code">'+body+'</pre></div>';
+  return '<div class="codewrap"><div class="codehead"><span>'+(code.lang==='js'?'JavaScript':'HTML / JavaScript')+' · '+code.text.length+' characters</span><div class="code-actions"><button type="button" class="copy" data-raw="'+esc(entId)+'" aria-pressed="false">Show original</button><button type="button" class="copy" data-copy="'+esc(entId)+'">Copy original</button></div></div><pre class="code" aria-label="Source code">'+codeLines(code,false)+'</pre></div><p class="code-note">Formatted for reading. Copy original preserves the exact parsed source.</p>';
 }
 function sect(title, inner){ return '<div class="sect"><h4>'+title+'</h4>'+inner+'</div>'; }
 
 /* --- cards --- */
-function tagCard(t, model){
+function tagCard(t, model, detail){
+  var firingNames=t.firing.map(function(id){var e=model.byId[id];return e?e.name:id;});
+  var preview=firingNames.length?firingNames.slice(0,2).join(' · ')+(firingNames.length>2?' +'+(firingNames.length-2)+' more':''):'No firing trigger in parsed source';
   var worst=worstFlag(t.flags);
-  var head='<div class="idx">#'+esc(t.advanced.tagId||t.num)+'</div>'
-    +'<div class="nm">'+(t.generatedName?'<span class="gen">'+esc(t.name)+'</span>':esc(t.name))+'</div>'
-    +'<span class="tbadge cat-'+t.category+'">'+esc(t.typeLabel)+'</span>'
-    +t.vendor.map(function(v){return '<span class="tbadge cat-other">'+esc(v)+'</span>';}).join('')
-    +(t.advanced.paused?'<span class="sbadge s-paused">paused</span>':'')
-    +(t.system?'':consentBadge(t.consent))
-    +(worst?'<span class="sbadge s-'+worst+'">'+t.flags.length+' issue'+(t.flags.length>1?'s':'')+'</span>':'')
-    +'<span class="caret">\u25b6</span>';
+  var head='<span class="idx">#'+esc(t.advanced.tagId||t.num)+'</span><span class="nm">'+esc(t.name)+'<span class="row-preview" title="'+esc(firingNames.join(', '))+'">Fires on: '+esc(preview)+'</span><span class="row-meta">'+t.vendor.map(function(v){return '<span class="tbadge cat-other">'+esc(v)+'</span>';}).join('')+(t.advanced.paused?'<span class="sbadge s-paused">Paused</span>':'')+(t.system?'':consentBadge(t.consent))+(worst?'<span class="sbadge s-'+worst+'">'+t.flags.length+' issue(s)</span>':'')+'</span></span><span class="tbadge cat-'+t.category+'">'+esc(t.typeLabel)+'</span><span class="caret" aria-hidden="true">›</span>';
+  if(!detail)return entityRow(t,head);
   var adv=[];
   adv.push({key:'Tag firing option', val:t.advanced.firingOption});
   if(t.advanced.priority!=null && t.advanced.priority!=='') adv.push({key:'Firing priority', val:t.advanced.priority});
@@ -1259,25 +1339,23 @@ function tagCard(t, model){
   if(t.advanced.notes) adv.push({key:'Notes', val:t.advanced.notes});
   var consentDetail='<div class="consentline">'+consentBadge(t.consent)+'</div>'
     +'<div style="font-size:12.5px;color:var(--muted)">'+esc(CONSENT_HELP[t.consent.status]||'')+(t.consent.status==='NEEDED'?': <b>'+esc(t.consent.types.join(', '))+'</b>':'')+'</div>';
-  var body=wire('fires on', chipsFor(t.firing, model))
+  var body=(t.code?sect('Tag source code', codeBlock(t.code, t.id)):'')+wire('Firing triggers', chipsFor(t.firing, model))
     +(t.blocking.length?wire('blocked by', chipsFor(t.blocking, model)):'')
     +wire('uses variables', chipsFor(t.varRefs, model))
     +(t.system?'':sect('Consent settings', consentDetail))
     +sect('Parameters', kvTable(t.params, model))
     +sect('Advanced settings', kvTable(adv, model))
-    +(t.code?sect('Code', codeBlock(t.code, t.id)):'')
     +flagBadges(t.flags);
-  return '<article class="card'+(t.system?' sys':'')+'" id="card-'+t.id+'" data-search="'+esc(t.search)+'">'
-    +'<header class="card-h" data-toggle="'+t.id+'">'+head+'</header><div class="card-b">'+body+'</div></article>';
+  return body;
 }
-function triggerCard(t, model){
+function entityRow(e,head){
+  return '<article class="card'+(e.system?' sys':'')+'" id="card-'+esc(e.id)+'"><button type="button" class="card-h" data-toggle="'+esc(e.id)+'" aria-haspopup="dialog">'+head+'</button></article>';
+}
+function triggerCard(t, model, detail){
   var worst=worstFlag(t.flags);
-  var head='<div class="idx">T'+esc(t.num)+'</div>'
-    +'<div class="nm">'+(t.generatedName?'<span class="gen">'+esc(t.name)+'</span>':esc(t.name))+'</div>'
-    +'<span class="tbadge cat-custom">'+esc(t.typeLabel)+'</span>'
-    +(t.builtIn?'<span class="sbadge s-low">built-in</span>':'')
-    +(worst?'<span class="sbadge s-'+worst+'">'+t.flags.length+' issue'+(t.flags.length>1?'s':'')+'</span>':'')
-    +'<span class="caret">\u25b6</span>';
+  var cond=t.conditions.map(function(c){return (c.negate?'NOT ':'')+c.left+' '+c.op+' '+c.right;}).join(' · ');
+  var head='<span class="idx">T'+esc(t.num)+'</span><span class="nm">'+esc(t.name)+'<span class="row-preview">'+esc(trunc(cond||'No filter conditions',130))+'</span><span class="row-preview">'+t.fires.length+' firing tag(s) · '+t.blocks.length+' blocked tag(s)</span></span><span class="tbadge cat-custom">'+esc(t.typeLabel)+'</span><span class="caret" aria-hidden="true">›</span>';
+  if(!detail)return entityRow(t,head);
   var body=sect('Conditions', condListHTML(t.conditions, model))
     +(t.settings&&t.settings.length?sect('Trigger settings', kvTable(t.settings, model)):'')
     +wire('fires tags', chipsFor(t.fires, model))
@@ -1285,39 +1363,30 @@ function triggerCard(t, model){
     +(t.varRefs.length?wire('uses variables', chipsFor(t.varRefs, model)):'')
     +((t.folder||t.notes)?sect('Meta', kvTable([].concat(t.folder?[{key:'Folder',val:t.folder}]:[], t.notes?[{key:'Notes',val:t.notes}]:[]), model)):'')
     +flagBadges(t.flags);
-  return '<article class="card" id="card-'+t.id+'" data-search="'+esc(t.search)+'">'
-    +'<header class="card-h" data-toggle="'+t.id+'">'+head+'</header><div class="card-b">'+body+'</div></article>';
+  return body;
 }
-function variableCard(v, model){
+function variableCard(v, model, detail){
   var worst=worstFlag(v.flags);
   var usedTotal=v.usedByTags.length+v.usedByTriggers.length+v.usedByVars.length;
-  var head='<div class="idx">V'+esc(v.num)+'</div>'
-    +'<div class="nm">'+(v.generatedName?'<span class="gen">'+esc(v.name)+'</span>':esc(v.name))+'</div>'
-    +'<span class="tbadge cat-google">'+esc(v.typeLabel)+'</span>'
-    +(v.builtIn?'<span class="sbadge s-low">built-in</span>':'')
-    +(v.ghost?'<span class="sbadge s-high">undefined</span>':'')
-    +(!v.builtIn&&!v.ghost&&usedTotal===0?'<span class="sbadge s-low">unused</span>':'')
-    +(worst&&!v.ghost?'<span class="sbadge s-'+worst+'">'+v.flags.length+' issue'+(v.flags.length>1?'s':'')+'</span>':'')
-    +'<span class="caret">\u25b6</span>';
-  var body=(v.params&&v.params.length?sect('Configuration', kvTable(v.params, model)):'')
-    +(v.code?sect('Code', codeBlock(v.code, v.id)):'')
+  var head='<span class="idx">V'+esc(v.num)+'</span><span class="nm">'+esc(v.name)+'<span class="row-preview">'+(v.ghost?'Undefined · ':v.builtIn?'Built-in · ':'')+'Used by '+usedTotal+' entities</span></span><span class="tbadge cat-google">'+esc(v.typeLabel)+'</span><span class="caret" aria-hidden="true">›</span>';
+  if(!detail)return entityRow(v,head);
+  var body=(v.code?sect('Variable source code', codeBlock(v.code, v.id)):'')+(v.params&&v.params.length?sect('Configuration', kvTable(v.params, model)):'')
     +wire('used by tags', chipsFor(v.usedByTags, model))
     +wire('used by triggers', chipsFor(v.usedByTriggers, model))
     +(v.usedByVars.length?wire('used by variables', chipsFor(v.usedByVars, model)):'')
     +(v.varRefs.length?wire('uses variables', chipsFor(v.varRefs, model)):'')
     +flagBadges(v.flags);
-  return '<article class="card" id="card-'+v.id+'" data-search="'+esc(v.search)+'">'
-    +'<header class="card-h" data-toggle="'+v.id+'">'+head+'</header><div class="card-b">'+body+'</div></article>';
+  return body;
 }
 
 /* --- views --- */
-var APP={model:null, tab:'overview'};
+var APP={model:null, tab:'overview', inspectorId:null, inspectorHistory:[], inspectorFocus:null, fetchRequest:0};
 function $(id){ return document.getElementById(id); }
 function renderOverview(m){
   var s=m.stats, h=m.health;
   var sevCount={high:0,med:0,low:0,info:0};
   m.issues.forEach(function(i){sevCount[i.sev]++;});
-  var html='';
+  var html='<div class="panelbox"><h3>Inspection summary</h3><div class="htext">'+esc(m.containerId)+' · '+esc(m.sourceLabel)+' · '+m.issues.length+' audit findings. Open a tab for the full configuration. Published source may omit original names and unpublished settings.</div></div>';
   html+='<div class="ov-grid">'
     +'<div class="tile"><div class="v">'+s.tagCount+'</div><div class="l">Tags'+(s.systemCount?' (+'+s.systemCount+' system)':'')+'</div></div>'
     +'<div class="tile"><div class="v">'+s.triggerCount+'</div><div class="l">Triggers</div></div>'
@@ -1357,12 +1426,13 @@ function renderOverview(m){
 }
 function renderTags(m){
   var q=($('q').value||'').toLowerCase();
-  var typeF=$('tagTypeFilter').value;
+  var typeF=$('tagTypeFilter').value, vendorF=$('vendorFilter').value;
   var flagged=$('flaggedOnly').checked;
   var showSys=$('showSystem').checked;
   var list=m.tags.filter(function(t){
     if(t.system&&!showSys) return false;
     if(typeF&&t.typeLabel!==typeF) return false;
+    if(vendorF&&t.vendor.indexOf(vendorF)<0)return false;
     if(flagged&&!t.flags.length) return false;
     if(q&&t.search.indexOf(q)<0) return false;
     return true;
@@ -1387,6 +1457,128 @@ function renderVariables(m){
   });
   $('varCount').textContent=list.length+' shown';
   $('variableList').innerHTML=list.length?list.map(function(v){return variableCard(v,m);}).join(''):'<div class="empty">no variables match the current filters</div>';
+}
+function quantcastReview(model){
+  const uniq=a=>[...new Set(a)];
+  const list=(v)=>Array.isArray(v)?v:[];
+  const textOf=e=>[e.code&&e.code.text,...list(e.params).flatMap(p=>[p.key,p.val])].filter(x=>x!=null).join('\n');
+  const qcSignal=/(?:quantserve\.com|quantcount\.com|_qevents\b)/i;
+  const nameSignal=/\bquantcast\b/i;
+  const codes=s=>uniq(String(s||'').match(/\bp-[A-Za-z0-9_-]{6,32}(?![A-Za-z0-9_-])/g)||[]).filter(v=>!/^p-(?:X+|0+|YOUR[-_]?PCODE|INSERT[-_]?PCODE)$/i.test(v));
+  const decode=s=>{s=String(s||'').replace(/&amp;/gi,'&');try{return decodeURIComponent(s)}catch{return s}};
+  const hasField=(s,key)=>new RegExp('(?:^|[\\s,{;?&])["\\\']?'+key+'["\\\']?\\s*[:=]','i').test(s);
+  function resolveConstantRefs(s){
+    return String(s||'').replace(/\{\{([^{}]+)\}\}/g,(all,name)=>{
+      const vs=list(model.variables).filter(v=>v.name===name.trim()&&v.rawType==='c');
+      if(vs.length!==1)return all;
+      const p=list(vs[0].params).find(p=>p.key==='value');
+      return p&&typeof p.val==='string'&&!/\{\{/.test(p.val)?p.val:all;
+    });
+  }
+  function labels(s){
+    const out=[];
+    const re=/(?:^|[\s,{;?&])["']?labels["']?\s*[:=]\s*(?:"([^"\n]*)"|'([^'\n]*)'|([^&;"'\n}\s]+))/gi;
+    for(const m of s.matchAll(re)){
+      const val=(m[1]??m[2]??m[3]??'').trim();
+      if(val&&!/\{\{/.test(val))val.split(',').forEach(v=>{v=v.trim();if(v)out.push(v)});
+    }
+    return uniq(out);
+  }
+  const isPage=l=>/^_fp\.event\.pageview$/i.test(l);
+  const isPurchase=l=>/^_fp\.event\.(?:purchase(?:[\s_-]*(?:confirmation|complete|completed|success))?|order[\s_-]*confirmation|transaction|sales[\s_-]*confirmation)$/i.test(l);
+  const triggers=t=>list(t.firing).map(id=>model.byId[id]).filter(Boolean);
+  const broad=t=>triggers(t).some(g=>/^(?:Page View(?: \(legacy Always\))?|Initialization|DOM Ready|Window Loaded)$/i.test(g.typeLabel||'')&&list(g.conditions).length===0);
+  const history=t=>triggers(t).some(g=>/history/i.test(g.typeLabel||'')||/^gtm\.historyChange/i.test(g.eventName||''));
+  const allTags=list(model.tags).filter(t=>!t.system);
+  const rows=allTags.flatMap(t=>{
+    const own=decode(resolveConstantRefs(textOf(t)));
+    const deps=list(t.varRefs).map(id=>model.byId[id]).filter(Boolean);
+    const depText=deps.map(v=>decode(resolveConstantRefs(textOf(v)))).join('\n');
+    const signal=qcSignal.test(own),dependencySignal=qcSignal.test(depText);
+    if(!signal&&!dependencySignal&&!nameSignal.test(t.name||'')&&!list(t.vendor).includes('Quantcast'))return [];
+    const live=/_qevents\s*(?:\.\s*push|\[\s*['"]push['"]\s*\])\s*\(/i.test(own);
+    const base=/quantserve\.com\/quant\.js\b/i.test(own);
+    const image=/pixel\.quantserve\.com\/pixel(?:[\/;?]|$)/i.test(own)&&(!live||t.rawType==='img');
+    const lab=labels(own),pc=codes(own);
+    const varPc=deps.filter(v=>v.rawType==='c').flatMap(v=>codes(textOf(v)));
+    return [{id:t.id,name:t.name,type:base?(live?'Live Tag + loader':'Library loader'):live?'Live event':image?'Image Tag':'Unclassified',
+      confirmed:signal,base,live,image,labels:lab,pcodes:pc,dependencyCodes:uniq(varPc.filter(p=>!pc.includes(p))),
+      dynamic:/\b(?:qacct|labels)\b[^,\n;]{0,80}\{\{/i.test(own),
+      refresh:/["']?event["']?\s*:\s*["']refresh["']/i.test(own),
+      orderid:hasField(own,'orderid'),revenue:hasField(own,'revenue'),currency:hasField(own,'currency'),
+      page:lab.some(isPage),purchase:lab.some(isPurchase),paused:!!(t.advanced&&t.advanced.paused),
+      broad:broad(t),history:history(t),firing:list(t.firing),blocking:list(t.blocking),
+      triggerNames:triggers(t).map(g=>g.name),consent:t.consent&&t.consent.status||'UNKNOWN'}];
+  });
+  const active=rows.filter(r=>!r.paused&&r.confirmed);
+  const pcodes=uniq(active.flatMap(r=>r.pcodes)).sort();
+  const events=uniq(active.flatMap(r=>r.labels.filter(l=>/^_fp\.event\./i.test(l)))).sort();
+  const findings=[];
+  function add(id,title,evidence,action,ids){findings.push({id,title,evidence,action,ids:uniq(ids||[])});}
+  if(active.length){
+    const images=active.filter(r=>r.image);
+    if(images.length)add('image','Consider Live Tag instead of Image Tags',images.length+' tag(s) contain a Quantcast image endpoint.','Where JavaScript is permitted, assess migrating to the Live Tag for richer measurement and cookieless capabilities. Keep Image Tags where platform or consent constraints require them.',images.map(r=>r.id));
+    const liveEvents=active.filter(r=>r.live);
+    const loaders=active.filter(r=>r.base);
+    if(liveEvents.length&&!loaders.length)add('loader','Check where quant.js is initialized','Live event pushes are present, but no library loader was recognized in this container.','Verify the library is loaded before events, including any hardcoded, CMP-managed or other-container implementation.',liveEvents.map(r=>r.id));
+    const livePages=active.filter(r=>r.live&&r.page);
+    if(!livePages.length)add('pageview','Review Live Tag PageView coverage','No explicit Live Tag PageView label was recognized in the active Quantcast tags.','Confirm whether a sitewide PageView is implemented elsewhere or via dynamically generated labels. If absent and appropriate, consider a sitewide Live Tag.',active.map(r=>r.id));
+    else if(!livePages.some(r=>r.broad))add('coverage','Check sitewide PageView trigger coverage','Recognized Live Tag PageView tags have no obvious unfiltered page-load trigger.','Review the intended sitewide coverage and exclusions. Consent gating and scoped triggers may be intentional.',livePages.map(r=>r.id));
+    if(pcodes.length>1)add('pcodes','Review p-code strategy',pcodes.length+' distinct literal or constant-resolved p-codes were detected in active tags.','Check whether separation by market, brand or account is intentional. Consider consolidation only where account design, reporting and data governance permit it.',active.filter(r=>r.pcodes.length).map(r=>r.id));
+    const pageCodes=uniq(active.filter(r=>r.page).flatMap(r=>r.pcodes));
+    const missingPage=active.filter(r=>!r.page&&r.labels.some(l=>/^_fp\.event\./i.test(l))&&r.pcodes.length&&r.pcodes.every(p=>!pageCodes.includes(p)));
+    if(pageCodes.length&&missingPage.length)add('alignment','Check PageView and event p-code alignment','Some labeled event tags reference p-codes not seen on recognized PageView tags in this container.','Verify whether each conversion p-code has the intended sitewide signal or whether deliberate separate tracking is required.',missingPage.map(r=>r.id));
+    const purchases=active.filter(r=>r.purchase);
+    const missingParams=purchases.filter(r=>!r.orderid||!r.revenue);
+    if(missingParams.length)add('purchase','Review purchase data passback',missingParams.map(r=>r.name+': '+[!r.orderid?'orderid':null,!r.revenue?'revenue':null].filter(Boolean).join(' and ')+' not recognized').join('; ')+'.','For ecommerce use cases, consider passing a unique order ID and numeric transaction revenue. Validate values at runtime; not every conversion needs revenue.',missingParams.map(r=>r.id));
+    const nonstandard=active.filter(r=>r.labels.some(l=>!/^_fp\.(?:event|pcat)\./i.test(l)));
+    if(nonstandard.length)add('labels','Review label taxonomy','Some literal labels do not use recognized _fp.event. or _fp.pcat. prefixes.','Distinguish conversion event labels from legacy audience or custom labels. Standardize event naming where suitable without breaking existing audience or reporting definitions.',nonstandard.map(r=>r.id));
+    const refresh=active.filter(r=>r.live&&!r.refresh&&!r.base&&r.labels.some(l=>/^_fp\.event\./i.test(l)&&!isPage(l)));
+    if(refresh.length)add('refresh','Check event refresh behavior','Separate Live event tags have no explicit event:"refresh" recognized.','Compare the snippets with the current Live Tag implementation guidance and validate repeated events in the browser. Do not change tags solely on this static check.',refresh.map(r=>r.id));
+    const duplicates=[];
+    for(let i=0;i<active.length;i++)for(let j=i+1;j<active.length;j++){
+      const a=active[i],b=active[j];if(!a.pcodes.some(p=>b.pcodes.includes(p))||!a.labels.some(l=>b.labels.includes(l)&&/^_fp\.event\./i.test(l))||!a.firing.some(f=>b.firing.includes(f)))continue;
+      duplicates.push([a,b]);
+    }
+    if(duplicates.length)add('duplicate','Potential overlapping event tags',duplicates.length+' pair(s) share a recognized p-code, event label and firing trigger.','Inspect both tags and their blocking triggers, code branches and sequencing. Remove duplicates only after confirming the same event is actually emitted twice.',duplicates.flatMap(x=>x.map(r=>r.id)));
+    const consent=active.filter(r=>r.consent==='NOT_SET');
+    if(consent.length)add('consent','Validate CMP and consent integration',consent.length+' active tag(s) have no additional GTM consent requirement recorded.','Check consent handling through the CMP, GTM triggers and Live Tag behavior as appropriate. For image endpoints, verify they are consent-gated where required. No additional GTM consent setting alone is not proof of non-compliance.',consent.map(r=>r.id));
+    const spa=allTags.some(history);
+    if(spa&&livePages.length&&!livePages.some(r=>r.history))add('spa','Review virtual PageViews','History-change triggers exist elsewhere in this container but not on recognized Live Tag PageView tags.','If this is an SPA, verify navigation tracking and consider a history-change or explicit virtual-pageview trigger if required. Avoid duplicate initial PageViews.',livePages.map(r=>r.id));
+  }
+  const conversionPattern=/purchase|order[\s_-]*confirm|checkout[\s_-]*complete|conversion|generate[\s_-]*lead|\blead\b|sign[\s_-]*up|register|registration|complete[\s_-]*payment|first[\s_-]*time[\s_-]*deposit/i;
+  const otherConversions=allTags.filter(t=>{
+    if((t.advanced&&t.advanced.paused)||rows.some(r=>r.id===t.id))return false;
+    const known=/^(?:awct|fls|flc|gaawe)$/.test(t.rawType||'')||list(t.vendor).some(v=>['Meta Pixel','TikTok Pixel','Microsoft UET','LinkedIn Insight','Snap Pixel','Google Ads','DoubleClick / Floodlight'].includes(v));
+    if(!known)return false;
+    const triggerEvidence=triggers(t).some(g=>conversionPattern.test([g.eventName,g.name,...list(g.conditions).map(c=>c.right)].join(' ')));
+    const explicitEvent=list(t.params).some(p=>/^(?:eventName|event_name|event|activityTag|activity)$/.test(p.key)&&conversionPattern.test(p.val))||
+      /(?:fbq\s*\(\s*['"]track(?:Custom)?['"]\s*,\s*['"](?:Purchase|Lead|CompleteRegistration)['"]|ttq\.track\s*\(\s*['"](?:Purchase|CompletePayment|SubmitForm|CompleteRegistration)['"])/i.test(t.code&&t.code.text||'');
+    return triggerEvidence||explicitEvent;
+  });
+  const unmatched=otherConversions.filter(t=>t.firing.length&&!active.some(r=>r.labels.some(l=>/^_fp\.event\./i.test(l)&&!isPage(l))&&r.firing.some(f=>t.firing.includes(f))));
+  if(unmatched.length)add('other','Explore existing conversion triggers',unmatched.length+' other advertising or analytics tag(s) have conversion-like triggers or recognizable conversion events without a recognized Quantcast conversion tag sharing the same trigger ID.','If these events align with the campaign objective, consider reusing the existing trigger and relevant data layer variables for Quantcast. Different trigger IDs can represent equivalent logic; verify before proposing new tags.',unmatched.map(t=>t.id));
+  if(!active.length&&rows.length)add('unclassified','Verify possible Quantcast references','Only paused or unconfirmed Quantcast-related references were found.','Inspect the matching tags and referenced variables. Custom templates and dynamic code may not expose complete implementation details.',rows.map(r=>r.id));
+  return {rows,pcodes,events,findings,activeCount:active.length};
+}
+function renderQuantcast(m,showRecommendations){
+  var q=quantcastReview(m);
+  $('nQC').textContent=q.rows.length?' '+q.rows.length:'';
+  var html='<div class="panelbox"><div class="qc-top"><div><h2>Quantcast implementation</h2><p>Static inventory of recognizable Quantcast tags. Recommendations are optional and do not affect the general audit or health score.</p></div><button type="button" class="btn ghost" data-qc-review="'+(showRecommendations?'hide':'show')+'">'+(showRecommendations?'Hide recommendations':'Show recommendations')+'</button></div><div class="qc-grid">';
+  [[q.rows.length,'Matching tags'],[q.rows.filter(function(r){return r.live||r.base;}).length,'Live / library tags'],[q.rows.filter(function(r){return r.image;}).length,'Image tags'],[q.pcodes.length,'Recognized active p-codes']].forEach(function(x){html+='<div class="tile"><div class="v">'+x[0]+'</div><div class="l">'+x[1]+'</div></div>';});
+  html+='</div><h3>Recognized p-codes</h3><div class="qc-pcodes">'+(q.pcodes.length?q.pcodes.map(function(p){return '<code>'+esc(p)+'</code>';}).join(''):'<span class="qc-note">No active literal or constant-resolved p-codes found.</span>')+'</div><h3>Recognized event labels</h3><div class="chipflow">'+(q.events.length?q.events.map(function(l){return '<span class="chip"><span class="t">'+esc(l)+'</span></span>';}).join(''):'<span class="qc-note">No active literal event labels found.</span>')+'</div></div>';
+  if(showRecommendations){
+    html+='<div class="panelbox"><h3>Optional recommendations ('+q.findings.length+')</h3><p class="qc-note">Candidates for review, not confirmed faults. This tool cannot observe firing, platform account configuration, consent choices, external tags, server-side events or conversion volume.</p>';
+    if(!q.findings.length)html+='<p>No recommendation triggered by the available source. This does not certify the implementation.</p>';
+    q.findings.forEach(function(f){html+='<div class="qc-rec"><h4>'+esc(f.title)+'</h4><p><b>Evidence:</b> '+esc(f.evidence)+'</p><p class="qc-action">Consider: '+esc(f.action)+'</p><div class="chipflow">'+f.ids.map(function(id){return m.byId[id]?chipHTML(m.byId[id]):'';}).join('')+'</div></div>';});
+    html+='<p class="qc-note">Reference: <a href="https://help.quantcast.com/docs/implement-live-tag-with-google-tag-manager" target="_blank" rel="noopener">GTM implementation</a> · <a href="https://help.quantcast.com/docs/example-live-tag-implementations" target="_blank" rel="noopener">Live Tag examples</a> · <a href="https://help.quantcast.com/docs/advanced-installation-image-pixels-non-javascript" target="_blank" rel="noopener">Image Tag guidance</a>.</p></div>';
+  }
+  html+='<div class="panelbox"><h3>Tag inventory ('+q.rows.length+')</h3><div class="qc-inventory">';
+  if(!q.rows.length)html+='<p class="qc-note">No recognizable Quantcast tags in this container. Tags implemented outside this source or through opaque templates may not be visible.</p>';
+  q.rows.forEach(function(r){
+    html+='<button type="button" class="qc-row" data-nav="'+esc(r.id)+'" aria-haspopup="dialog"><span><strong>'+esc(r.name)+'</strong><small>'+esc(r.type)+(r.paused?' · Paused':'')+(!r.confirmed?' · Unconfirmed reference':'')+'</small><small>Fires on: '+esc(r.triggerNames.join(' · ')||'No recognized trigger')+'</small></span><span class="qc-fields"><b>P-code:</b> '+esc(r.pcodes.join(', ')||'Not resolved')+(r.dependencyCodes.length?'<small>Candidate variable values: '+esc(r.dependencyCodes.join(', '))+'</small>':'')+'<small><b>Labels:</b> '+esc(r.labels.join(', ')||'Not resolved')+'</small><small><b>Fields:</b> '+esc([r.orderid?'orderid':null,r.revenue?'revenue':null,r.currency?'currency':null].filter(Boolean).join(', ')||'None recognized')+'</small></span><span class="caret" aria-hidden="true">›</span></button>';
+  });
+  $('view-quantcast').innerHTML=html+'</div><p class="qc-note">Field presence is based on source text, not runtime values. Dynamic labels, identifiers and template implementations can be incomplete or unclassified.</p></div>';
 }
 function renderAudit(m){
   var h=m.health;
@@ -1428,8 +1620,9 @@ function renderAll(){
   var sel=$('tagTypeFilter');
   var types={}; m.tags.forEach(function(t){types[t.typeLabel]=1;});
   sel.innerHTML='<option value="">All tag types</option>'+Object.keys(types).sort().map(function(t){return '<option>'+esc(t)+'</option>';}).join('');
+  $('vendorFilter').innerHTML='<option value="">All vendors</option>'+Object.keys(m.stats.vendors).sort().map(function(v){return '<option>'+esc(v)+'</option>';}).join('');
   updateStamp(m);
-  renderOverview(m); renderTags(m); renderTriggers(m); renderVariables(m); renderAudit(m);
+  renderOverview(m); renderTags(m); renderTriggers(m); renderVariables(m); renderAudit(m); renderQuantcast(m,false);
   void flaggedTags;
 }
 function switchTab(name){
@@ -1437,22 +1630,29 @@ function switchTab(name){
   document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on', b.getAttribute('data-tab')===name);});
   document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on', v.id==='view-'+name);});
 }
+function inspectorContent(e,m){
+  return e.kind==='tag'?tagCard(e,m,true):e.kind==='trigger'?triggerCard(e,m,true):variableCard(e,m,true);
+}
+function openInspector(id,back){
+  var e=APP.model&&APP.model.byId[id];if(!e)return;
+  var d=$('inspector');
+  if(!d.open){APP.inspectorFocus=document.activeElement;APP.inspectorHistory=[];}
+  else if(!back&&APP.inspectorId!==id)APP.inspectorHistory.push(APP.inspectorId);
+  APP.inspectorId=id;
+  $('inspectorKind').textContent=e.kind+' · ID '+(e.advanced&&e.advanced.tagId||e.num);
+  $('inspectorTitle').textContent=e.name;
+  $('inspectorMeta').innerHTML='<span class="tbadge cat-other">'+esc(e.typeLabel)+'</span>'+(e.generatedName?'<span class="sbadge s-low">Inferred name</span>':'')+(e.kind==='tag'&&!e.system?consentBadge(e.consent):'')+(e.kind==='tag'&&e.advanced.paused?'<span class="sbadge s-paused">Paused</span>':'');
+  $('inspectorBody').innerHTML=inspectorContent(e,APP.model);
+  $('inspectorBody').scrollTop=0;
+  $('inspectorBack').disabled=!APP.inspectorHistory.length;
+  if(!d.open){d.showModal();document.body.style.overflow='hidden';}
+}
+function closeInspector(){
+  var d=$('inspector');if(d.open)d.close();
+}
 function navigateTo(id){
-  if(id==='audit'){ switchTab('audit'); window.scrollTo({top:0}); return; }
-  var kind=id.indexOf('tag-')===0?'tags':id.indexOf('trg-')===0?'triggers':'variables';
-  switchTab(kind);
-  var card=document.getElementById('card-'+id);
-  if(!card){
-    $('q').value='';
-    if(kind==='tags'){ $('tagTypeFilter').value=''; $('flaggedOnly').checked=false; var e=APP.model.byId[id]; if(e&&e.system) $('showSystem').checked=true; renderTags(APP.model); }
-    else if(kind==='triggers'){ renderTriggers(APP.model); }
-    else { $('hideBuiltins').checked=false; $('unusedOnly').checked=false; renderVariables(APP.model); }
-    card=document.getElementById('card-'+id);
-  }
-  if(!card) return;
-  card.classList.add('open');
-  card.scrollIntoView({block:'center'});
-  card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+  if(id==='audit'){closeInspector();switchTab('audit');window.scrollTo({top:0});return;}
+  openInspector(id,false);
 }
 
 /* =====================================================================
@@ -1490,7 +1690,7 @@ function buildReportHTML(m){
   h.push('.issue p{margin:6px 0;color:#3c4453;font-size:13px}');
   h.push('.rec{background:#f7f7f5;border:1px dashed #c9cdd3;padding:8px 11px;margin-top:8px;font-size:13px}.rec b{letter-spacing:.1em;font-size:10px;color:#c85311;margin-right:8px}');
   h.push('.score{font:700 42px ui-monospace,monospace}');
-  h.push('pre{background:#12151c;color:#d7dce6;padding:12px;font:11px/1.5 ui-monospace,monospace;overflow:auto;border-radius:3px}');
+  h.push('pre{background:#12151c;color:#d7dce6;padding:12px;font:11px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:3px}');
   h.push('.ents{font:12px ui-monospace,monospace;color:#5a6372;margin-top:8px}');
   h.push('</style></head><body><div class="wrap">');
   h.push('<h1>GTM Container Audit \u2014 '+e(m.containerId)+'</h1>');
@@ -1541,7 +1741,7 @@ function buildReportHTML(m){
   if(coded.length){
     h.push('<h2>Custom code appendix</h2>');
     coded.forEach(function(t){
-      h.push('<p style="font:600 13px system-ui;margin:14px 0 4px">'+e(t.name)+'</p><pre>'+e(trunc(t.code.text,1400))+'</pre>');
+      h.push('<p style="font:600 13px system-ui;margin:14px 0 4px">'+e(t.name)+'</p><pre>'+e(formattedCode(t.code))+'</pre>');
     });
   }
   h.push('<p class="meta">Generated by GTM Container Parser \u00b7 heuristic audit for triage, not a legal or compliance verdict.</p>');
@@ -1572,6 +1772,11 @@ function modelJSON(m){
 /* =====================================================================
    [10] INPUT HANDLING + WIRING
    ===================================================================== */
+
+function setSource(name){
+  document.querySelectorAll('.source-pane').forEach(function(p){p.hidden=p.id!=='source-'+name;});
+  document.querySelectorAll('.source-tab').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.source===name));});
+}
 function normalizeId(raw){
   var v=String(raw||'').trim().toUpperCase();
   if(!v) return null;
@@ -1592,81 +1797,98 @@ function tryParse(text, id){
   }
 }
 function loadModel(model){
-  APP.model=model; model._vn=null;
+  closeInspector(); APP.model=model; model._vn=null; $('q').value=''; $('flaggedOnly').checked=false; $('showSystem').checked=false; $('hideBuiltins').checked=false; $('unusedOnly').checked=false;
   $('inputPanel').style.display='none';
   $('workspace').classList.add('on');
   renderAll();
-  switchTab('overview');
+  switchTab('tags');
   window.scrollTo({top:0, behavior:'auto'});
 }
-function fetchContainer(){
-  var id=normalizeId($('cidInput').value);
-  var st=$('fetchStatus'), hint=$('fetchHint'), btn=$('fetchBtn');
-  hint.classList.remove('on');
-  if(!id){ setStatus(st,'Enter a valid container ID, e.g. GTM-ABC1234.','err'); return; }
-  var url='https://www.googletagmanager.com/gtm.js?id='+id;
-  var hl=$('hintUrl'); hl.href=url; hl.textContent=url;
-  btn.disabled=true;
-  setStatus(st,'Fetching '+url+' \u2026');
-  var finish=function(text){
-    btn.disabled=false;
-    if(text && text.indexOf('resource')>=0){
-      setStatus(st,'Fetched '+(text.length/1024).toFixed(0)+' KB \u2014 parsed.','ok');
-      tryParse(text, id);
-    } else if(text!==null){
-      setStatus(st,'Got a response, but it does not look like gtm.js \u2014 the container may not exist or is not published.','err');
-      hint.classList.add('on');
-    } else {
-      setStatus(st,'Cross-origin fetch blocked by the browser (common; extensions like GTM Parser bypass this, plain pages cannot). Use the 30-second manual route:','err');
-      hint.classList.add('on');
+async function fetchContainer(){
+  var id=normalizeId($('cidInput').value),st=$('fetchStatus'),hint=$('fetchHint'),btn=$('fetchBtn');
+  if(btn.disabled)return;
+  hint.classList.remove('on');$('parseError').classList.remove('on');
+  if(!id){setStatus(st,'Enter a valid GTM container ID, e.g. GTM-ABC1234.','err');return;}
+  $('cidInput').value=id;
+  var url='https://www.googletagmanager.com/gtm.js?id='+id,hl=$('hintUrl');
+  hl.href=url;hl.textContent=url;
+  var request=++APP.fetchRequest;
+  btn.disabled=true;setStatus(st,'Loading '+id+' from Google Tag Manager…');
+  var routes=[
+    {name:'Google Tag Manager',url:url},
+    {name:'AllOrigins raw relay',url:'https://api.allorigins.win/raw?url='+encodeURIComponent(url)},
+    {name:'AllOrigins JSON relay',url:'https://api.allorigins.win/get?url='+encodeURIComponent(url),json:true}
+  ],errors=[];
+  try{
+    for(var i=0;i<routes.length;i++){
+      if(request!==APP.fetchRequest)return;
+      var route=routes[i];if(i)setStatus(st,'Trying '+route.name+'…');
+      try{
+        // Keep the original direct fetch semantics for GTM. Only use relays after failure.
+        var text=await fetchContainerText(route.url);
+        if(route.json){var payload=JSON.parse(text);text=payload.contents;if(typeof text!=='string')throw Error('Relay returned no source');}
+        if(request!==APP.fetchRequest)return;
+        var model=parseAnyInput(text,id);
+        loadModel(model);setStatus(st,'Loaded '+id+' via '+route.name+'.','ok');return;
+      }catch(err){errors.push(route.name+': '+err.message);}
     }
-  };
-  fetch(url).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
-    .then(finish)
-    .catch(function(){
-      setStatus(st,'Direct fetch blocked \u2014 trying public CORS relay (only ever touches this public gtm.js URL)\u2026');
-      fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(url))
-        .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
-        .then(finish)
-        .catch(function(){ finish(null); });
-    });
+    if(request===APP.fetchRequest){setStatus(st,'Could not load '+id+' automatically. '+errors.join(' | ')+'. Open the source below and import it manually.','err');hint.classList.add('on');}
+  }finally{btn.disabled=false;}
+}
+async function fetchContainerText(url){
+  var controller=new AbortController(),timer=setTimeout(function(){controller.abort();},20000);
+  try{
+    var response=await fetch(url,{signal:controller.signal});
+    if(!response.ok)throw Error('HTTP '+response.status);
+    return await response.text();
+  }finally{clearTimeout(timer);}
 }
 function copyCode(entId, btn){
   var ent=APP.model && APP.model.byId[entId];
   if(!ent || !ent.code) return;
-  var done=function(ok){ btn.textContent=ok?'copied \u2713':'copy failed'; setTimeout(function(){btn.textContent='copy';},1400); };
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(ent.code.text).then(function(){done(true);}, function(){done(false);});
-  } else {
-    try{
-      var ta=document.createElement('textarea'); ta.value=ent.code.text;
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy');
-      document.body.removeChild(ta); done(true);
-    }catch(x){ done(false); }
+  var done=function(ok){ btn.textContent=ok?'copied \u2713':'copy failed'; setTimeout(function(){btn.textContent='Copy original';},1400); };
+  function fallback(){
+    var ta=document.createElement('textarea'),parent=$('inspector').open?$('inspector'):document.body;
+    try{ta.value=ent.code.text;ta.style.position='fixed';ta.style.opacity='0';parent.appendChild(ta);ta.select();done(document.execCommand('copy'));}
+    catch(x){done(false);}finally{ta.remove();btn.focus();}
   }
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ent.code.text).then(function(){done(true);},fallback);
+  else fallback();
 }
 function initApp(){
   document.addEventListener('click', function(ev){
-    var t=ev.target.closest('[data-copy],[data-nav],[data-toggle],.tab');
+    var t=ev.target.closest('[data-qc-review],[data-copy],[data-raw],[data-nav],[data-toggle],.tab');
     if(!t) return;
+    if(t.hasAttribute('data-qc-review')){if(APP.model)renderQuantcast(APP.model,t.dataset.qcReview==='show');return;}
     if(t.hasAttribute('data-copy')){ copyCode(t.getAttribute('data-copy'), t); return; }
+    if(t.hasAttribute('data-raw')){var e=APP.model&&APP.model.byId[t.dataset.raw];if(e&&e.code){var raw=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',String(raw));t.textContent=raw?'Show formatted':'Show original';t.closest('.codewrap').querySelector('pre').innerHTML=codeLines(e.code,raw);}return;}
     if(t.hasAttribute('data-nav')){ navigateTo(t.getAttribute('data-nav')); return; }
-    if(t.hasAttribute('data-toggle')){ var c=document.getElementById('card-'+t.getAttribute('data-toggle')); if(c) c.classList.toggle('open'); return; }
+    if(t.hasAttribute('data-toggle')){openInspector(t.getAttribute('data-toggle'),false);return;}
     if(t.classList.contains('tab')) switchTab(t.getAttribute('data-tab'));
   });
+  var d=$('inspector');
+  $('inspectorClose').addEventListener('click',closeInspector);
+  $('inspectorBack').addEventListener('click',function(){if(APP.inspectorHistory.length)openInspector(APP.inspectorHistory.pop(),true);});
+  $('inspectorWide').addEventListener('click',function(){var wide=d.classList.toggle('wide');this.setAttribute('aria-pressed',String(wide));this.textContent=wide?'Side panel':'Full width';});
+  d.addEventListener('click',function(e){if(e.target===d){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeInspector();}});
+  d.addEventListener('close',function(){document.body.style.overflow='';APP.inspectorId=null;APP.inspectorHistory=[];if(APP.inspectorFocus&&APP.inspectorFocus.isConnected)APP.inspectorFocus.focus();});
+  document.querySelectorAll('[data-source]').forEach(function(b){b.addEventListener('click',function(){APP.fetchRequest++;setSource(b.dataset.source);});});
   $('fetchBtn').addEventListener('click', fetchContainer);
   $('cidInput').addEventListener('keydown', function(e){ if(e.key==='Enter') fetchContainer(); });
-  $('demoBtn').addEventListener('click', function(){ $('cidOptional').value=''; tryParse(buildDemoText(), 'GTM-DEMO123'); });
-  $('parseBtn').addEventListener('click', function(){ tryParse($('pasteInput').value, null); });
+  $('demoBtn').addEventListener('click', function(){ APP.fetchRequest++; $('cidOptional').value=''; tryParse(buildDemoText(), 'GTM-DEMO123'); });
+  $('parseBtn').addEventListener('click', function(){ APP.fetchRequest++; tryParse($('pasteInput').value, null); });
   $('fileBtn').addEventListener('click', function(){ $('fileInput').click(); });
   $('fileInput').addEventListener('change', function(){
     var f=this.files && this.files[0]; if(!f) return;
+    var request=++APP.fetchRequest;
     var rd=new FileReader();
-    rd.onload=function(){ $('pasteInput').value=String(rd.result); tryParse(String(rd.result), null); };
+    rd.onload=function(){if(request!==APP.fetchRequest)return; $('pasteInput').value=String(rd.result); tryParse(String(rd.result), null); };
+    rd.onerror=function(){setStatus($('parseStatus'),'Could not read the file.','err');};
     rd.readAsText(f);
     this.value='';
   });
   $('resetBtn').addEventListener('click', function(){
+    closeInspector(); APP.model=null; APP.fetchRequest++; setSource('container');
     $('workspace').classList.remove('on');
     $('inputPanel').style.display='';
     $('stamp').classList.remove('on');
@@ -1677,7 +1899,7 @@ function initApp(){
     if(!APP.model) return;
     renderTags(APP.model); renderTriggers(APP.model); renderVariables(APP.model);
   });
-  ['tagTypeFilter','flaggedOnly','showSystem'].forEach(function(id){
+  ['tagTypeFilter','vendorFilter','flaggedOnly','showSystem'].forEach(function(id){
     $(id).addEventListener('change', function(){ if(APP.model) renderTags(APP.model); });
   });
   ['hideBuiltins','unusedOnly'].forEach(function(id){
@@ -1685,7 +1907,7 @@ function initApp(){
   });
   document.addEventListener('keydown', function(e){
     var tag=(e.target.tagName||'').toLowerCase();
-    if(e.key==='/' && tag!=='input' && tag!=='textarea'){ e.preventDefault(); $('q').focus(); }
+    if(e.key==='/' && APP.model && !$('inspector').open && tag!=='input' && tag!=='textarea'){ e.preventDefault(); $('q').focus(); }
     if(e.key==='Escape' && e.target===$('q')){ $('q').value=''; if(APP.model){renderTags(APP.model);renderTriggers(APP.model);renderVariables(APP.model);} }
   });
   $('exportReportBtn').addEventListener('click', function(){ if(APP.model) downloadFile(APP.model.containerId+'-audit.html','text/html;charset=utf-8', buildReportHTML(APP.model)); });
