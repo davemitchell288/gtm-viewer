@@ -273,9 +273,9 @@ footer.app{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;fon
 
 
 /* Inspector: independent scroll, no inline expansion or horizontal overflow. */
-body{overflow-x:hidden}.wrap{max-width:1440px}.card{overflow:visible}.card-h{display:grid;grid-template-columns:42px minmax(0,1fr) minmax(110px,180px) 20px;gap:12px;width:100%;border:0;background:transparent;text-align:left;color:var(--ink);font:inherit;align-items:center;padding:13px 15px}
-.card-h:hover{background:#edf3ff}.card-h:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}.card .nm{min-width:0;font:600 14px/1.45 var(--body);overflow-wrap:anywhere}.card .nm .gen{color:var(--ink);font-style:normal;font-weight:600}.card .nm .row-preview{font-weight:400}.card .nm .row-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}.card-h>.tbadge{justify-self:start;white-space:normal;overflow-wrap:anywhere}.card-h>.caret{justify-self:end;font-size:18px}.card-h .sbadge{white-space:normal;overflow-wrap:anywhere}
-.list-heading{display:grid;grid-template-columns:42px minmax(0,1fr) minmax(110px,180px) 20px;gap:12px;padding:8px 15px;color:var(--muted);font:600 11px var(--body);text-transform:uppercase;letter-spacing:.04em}
+body{overflow-x:hidden}.wrap{max-width:1440px}.card{overflow:visible}.card-h{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(110px,180px) 20px;gap:12px;width:100%;border:0;background:transparent;text-align:left;color:var(--ink);font:inherit;align-items:center;padding:13px 15px}
+.card-h:hover{background:#edf3ff}.card-h:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}.card .nm{min-width:0;font:600 14px/1.45 var(--body);overflow-wrap:anywhere}.card .nm .gen{color:var(--ink);font-style:normal;font-weight:600}.card .nm .row-preview{font-weight:400}.card .nm .row-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}.card-h>.idx{overflow-wrap:anywhere;min-width:0}.card-h>.tbadge{justify-self:start;white-space:normal;overflow-wrap:anywhere}.card-h>.caret{justify-self:end;font-size:18px}.card-h .sbadge{white-space:normal;overflow-wrap:anywhere}
+.list-heading{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(110px,180px) 20px;gap:12px;padding:8px 15px;color:var(--muted);font:600 11px var(--body);text-transform:uppercase;letter-spacing:.04em}
 #inspector{position:fixed;inset:0 0 0 auto;margin:0;width:min(820px,96vw);max-width:100vw;height:100dvh;max-height:100dvh;padding:0;border:0;border-left:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:-12px 0 48px #14233b30;overflow:hidden}
 #inspector[open]{display:flex;flex-direction:column;animation:slideInspector .2s ease-out}#inspector.wide{width:100vw}
 #inspector::backdrop{background:#14233b50} @keyframes slideInspector{from{transform:translateX(100%)}to{transform:translateX(0)}}
@@ -292,7 +292,7 @@ pre.code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overf
 .code-line{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:start;gap:8px}.line-no{text-align:right;color:#7f8a9e;user-select:none;pointer-events:none}.line-src{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;word-break:break-word}
 .code-note{font:12px var(--body);color:var(--muted);margin:7px 0 0}.codewrap .copy{font:600 11px var(--body);padding:5px 8px}
 .tag-filter{min-width:130px}.controls{gap:12px}.status{overflow-wrap:anywhere}.source-tabs .source-tab{flex:1}
-@media(max-width:600px){#inspector{width:100vw}.inspector-top{padding:14px 16px}#inspectorBody{padding:0 16px 20px}.card-h,.list-heading{grid-template-columns:28px minmax(0,1fr) 18px;gap:8px}.card-h>.tbadge{grid-column:2;grid-row:2}.card-h>.caret{grid-column:3;grid-row:1}.list-heading span:nth-child(3){display:none}#inspectorBody .wire{grid-template-columns:1fr}.code-line{grid-template-columns:2.2em minmax(0,1fr);gap:5px}pre.code{font-size:12px}}
+@media(max-width:600px){#inspector{width:100vw}.inspector-top{padding:14px 16px}#inspectorBody{padding:0 16px 20px}.card-h,.list-heading{grid-template-columns:45px minmax(0,1fr) 18px;gap:8px}.card-h>.tbadge{grid-column:2;grid-row:2}.card-h>.caret{grid-column:3;grid-row:1}.list-heading span:nth-child(3){display:none}#inspectorBody .wire{grid-template-columns:1fr}.code-line{grid-template-columns:2.2em minmax(0,1fr);gap:5px}pre.code{font-size:12px}}
 @media print{#inspector{display:none!important}.card-h{break-inside:avoid}.list-heading{display:none}}
 </style>
 </head>
@@ -1382,8 +1382,7 @@ function variableCard(v, model, detail){
   var usedTotal=v.usedByTags.length+v.usedByTriggers.length+v.usedByVars.length;
   var head='<span class="idx">V'+esc(v.num)+'</span><span class="nm">'+esc(v.name)+'<span class="row-preview">'+(v.ghost?'Undefined · ':v.builtIn?'Built-in · ':'')+'Used by '+usedTotal+' entities</span></span><span class="tbadge cat-google">'+esc(v.typeLabel)+'</span><span class="caret" aria-hidden="true">›</span>';
   if(!detail)return entityRow(v,head);
-  var body=(v.params&&v.params.length?sect('Configuration', kvTable(v.params, model)):'')
-    +(v.code?sect('Code', codeBlock(v.code, v.id)):'')
+  var body=(v.code?sect('Variable source code', codeBlock(v.code, v.id)):'')+(v.params&&v.params.length?sect('Configuration', kvTable(v.params, model)):'')
     +wire('used by tags', chipsFor(v.usedByTags, model))
     +wire('used by triggers', chipsFor(v.usedByTriggers, model))
     +(v.usedByVars.length?wire('used by variables', chipsFor(v.usedByVars, model)):'')
@@ -1740,7 +1739,8 @@ async function detectWebsite(){
       if(request!==discovery.request)return;
       if(!$('allowRelay').checked)throw Error('Direct access failed. Enable the optional public relay and retry, or paste page source below.');
       setStatus(st,'Direct access failed. Trying the public relay…');
-      source=await fetchPageText('https://api.allorigins.win/raw?url='+encodeURIComponent(url));
+      try{source=await fetchPageText('https://api.allorigins.win/raw?url='+encodeURIComponent(url));}
+      catch(relayError){if(request!==discovery.request)return;setStatus(st,'Trying the alternate relay response format…');var payload=JSON.parse(await fetchPageText('https://api.allorigins.win/get?url='+encodeURIComponent(url)));source=payload.contents;if(typeof source!=='string')throw Error('Relay returned no page source');}
     }
     if(request===discovery.request)showDetected(source,true);
   }catch(err){if(request===discovery.request)setStatus(st,err.message+' If the site blocks access, use the manual option.','err');}
@@ -1817,15 +1817,13 @@ function copyCode(entId, btn){
   var ent=APP.model && APP.model.byId[entId];
   if(!ent || !ent.code) return;
   var done=function(ok){ btn.textContent=ok?'copied \u2713':'copy failed'; setTimeout(function(){btn.textContent='Copy original';},1400); };
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(ent.code.text).then(function(){done(true);}, function(){done(false);});
-  } else {
-    try{
-      var ta=document.createElement('textarea'); ta.value=ent.code.text;
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy');
-      document.body.removeChild(ta); done(true);
-    }catch(x){ done(false); }
+  function fallback(){
+    var ta=document.createElement('textarea'),parent=$('inspector').open?$('inspector'):document.body;
+    try{ta.value=ent.code.text;ta.style.position='fixed';ta.style.opacity='0';parent.appendChild(ta);ta.select();done(document.execCommand('copy'));}
+    catch(x){done(false);}finally{ta.remove();btn.focus();}
   }
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ent.code.text).then(function(){done(true);},fallback);
+  else fallback();
 }
 function initApp(){
   document.addEventListener('click', function(ev){
@@ -1855,8 +1853,10 @@ function initApp(){
   $('fileBtn').addEventListener('click', function(){ $('fileInput').click(); });
   $('fileInput').addEventListener('change', function(){
     var f=this.files && this.files[0]; if(!f) return;
+    var request=++APP.fetchRequest;discovery.request++;discovery.ids=[];
     var rd=new FileReader();
-    rd.onload=function(){ $('pasteInput').value=String(rd.result); tryParse(String(rd.result), null); };
+    rd.onload=function(){if(request!==APP.fetchRequest)return; $('pasteInput').value=String(rd.result); tryParse(String(rd.result), null); };
+    rd.onerror=function(){setStatus($('parseStatus'),'Could not read the file.','err');};
     rd.readAsText(f);
     this.value='';
   });
