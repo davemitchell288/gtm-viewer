@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GTM Container Parser</title>
+<title>GTM Viewer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='3' fill='%23161d2e'/%3E%3Ccircle cx='8' cy='12' r='2.6' fill='%23c85311'/%3E%3Cpath d='M11 12h6' stroke='%239aa3b2' stroke-width='1.4'/%3E%3Ccircle cx='18' cy='12' r='1.6' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -223,14 +223,62 @@ pre.code{margin:0;background:var(--code-bg);color:var(--code-ink);padding:13px 1
 .empty{padding:34px 10px;text-align:center;color:var(--faint);font:13px var(--mono)}
 footer.app{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font:11.5px var(--mono);color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media print{.toolbar,.masthead,#inputPanel,footer.app{display:none!important}.card .card-b{display:block}.view{display:block!important}body{background:#fff}}
+
+/* Viewer v2 */
+:root{--paper:#f5f7fb;--panel:#fff;--panel2:#f8fafc;--ink:#17243a;--muted:#526176;--faint:#65748a;--line:#dce3ed;--line2:#e9eef5;--acc:#245cda;--acc-bg:#edf3ff;--fire:#245cda;--fire-bg:#edf3ff;--r:9px;--disp:system-ui,-apple-system,"Segoe UI",sans-serif}
+.masthead{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.masthead-in{max-width:1480px;align-items:center;padding:16px 28px}
+.brand h1{text-transform:none;letter-spacing:-.04em;font-size:23px}
+.brand p{font:13px var(--body);color:var(--muted)}
+.stamp .cid,.stamp .meta b{color:var(--ink)}.stamp .meta{color:var(--muted);border-color:var(--line)}
+.seal{width:auto;height:auto;transform:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink)!important}.seal b{font-size:17px}
+.wrap{max-width:1480px;padding:26px 28px 60px}
+#inputPanel{max-width:780px;margin:42px auto 0}
+.intro h2{font-size:30px;letter-spacing:-.035em}.intro p{font-size:15px;line-height:1.55}
+.input-grid{display:block}.slot{padding:24px;box-shadow:0 6px 24px #17243a08}
+.slot h3{font-size:15px;letter-spacing:0;text-transform:none}.slot .sub{font-size:14px}
+.source-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:20px;flex-wrap:wrap}
+.source-tab{padding:11px 15px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-weight:600}
+.source-tab[aria-pressed="true"]{color:var(--acc);border-bottom-color:var(--acc)}
+.source-pane[hidden]{display:none!important}.field{font:14px var(--body);padding:12px}
+.input-action{display:flex;gap:9px;align-items:center}.input-action .field{flex:1;min-width:0}
+.btn{background:var(--acc);border-color:var(--acc);font:600 13px var(--body);letter-spacing:0;padding:10px 15px;white-space:nowrap}
+.btn:hover{background:#1947b3}.btn.ghost{color:var(--muted);border-color:var(--line);background:#fff}.btn.ghost:hover{background:var(--panel2)}
+.relay-note{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:12px;margin:13px 0}
+.relay-note input{margin-top:3px}.manual-discovery{margin-top:14px;font-size:13px;color:var(--muted)}
+.manual-discovery textarea{margin-top:10px;min-height:110px}.manual-discovery summary{cursor:pointer}
+.discovery-result{margin-top:16px}.discovery-result:empty{display:none}
+.container-choice{display:flex;width:100%;text-align:left;justify-content:space-between;align-items:center;padding:13px;margin:8px 0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.container-choice:hover{border-color:var(--acc);background:var(--acc-bg)}
+.container-choice small{display:block;color:var(--muted);font-weight:400}.container-choice strong{font-family:var(--mono)}
+.privacy{font:12px/1.6 var(--body)}
+.toolbar{padding-top:12px}.toolbar .bar{gap:8px}.tabs{gap:12px}
+.tab{border:0;background:transparent;padding:12px 9px;font:600 14px var(--body);letter-spacing:0;text-transform:none}
+.tab.on{background:transparent;color:var(--acc)}.tab.on::after{background:var(--acc);height:3px}
+.search{max-width:500px}.search input{padding:10px 12px 10px 30px;font:14px var(--body)}
+.search::before{top:10px}.controls{font:13px var(--body);gap:16px}.controls select{font:13px var(--body);padding:8px}
+.tile{border-radius:10px;padding:18px 20px}.tile .v{font:700 29px var(--body)}.tile .l{font:13px var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
+.panelbox{padding:19px 21px}.panelbox h3{font:650 15px var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
+.card{margin:0;border-radius:0;border-bottom:0}.card:first-of-type{border-radius:9px 9px 0 0}.card:last-child{border-bottom:1px solid var(--line);border-radius:0 0 9px 9px}
+.card-h{padding:12px 15px;gap:9px;min-height:57px}.card .nm{font:600 14px var(--body);min-width:180px;flex:1 1 270px;overflow-wrap:anywhere}
+.card .idx{min-width:35px}.card-b{padding:18px 22px}.tbadge,.sbadge{letter-spacing:0;font:600 11px var(--body);border-radius:5px;text-transform:none}
+.row-preview{display:block;font:12px/1.45 var(--body);color:var(--muted);margin-top:3px;font-weight:400}
+.sect>h4,.wire .wl{font:600 12px var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}.wire .wl::after,.wirechips .chip::after{display:none}
+.wirechips{padding-left:0}.wire{grid-template-columns:125px 1fr}.kv{font:13px/1.5 var(--body)}.kv td:first-child{white-space:normal;width:200px}
+.chip{font:12px var(--body);border-radius:5px}.issue .ih b{font:650 14px var(--body)}.issue .rec::before{font:600 11px var(--body);letter-spacing:0}
+.export-menu{position:relative}.export-menu summary{cursor:pointer;list-style:none}.export-menu summary::-webkit-details-marker{display:none}.export-items{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:grid;min-width:180px;padding:7px;gap:5px;background:white;border:1px solid var(--line);border-radius:9px;box-shadow:0 8px 24px #17243a20}
+.export-items .btn{text-align:left}.source-switch{max-width:240px;padding:6px 10px;font:13px var(--body);width:auto}
+.source-switch[hidden]{display:none}.status:empty{display:none}
+@media(max-width:600px){.wrap,.masthead-in{padding-left:15px;padding-right:15px}#inputPanel{margin-top:15px}.slot{padding:17px}.intro h2{font-size:24px}.input-action{flex-wrap:wrap}.input-action .field{flex-basis:100%}.card .nm{min-width:0;flex-basis:70%}.wire{grid-template-columns:1fr}.kv td:first-child{width:37%}.bars .bar-row{grid-template-columns:minmax(0,1.3fr) 1fr 30px}.tabs{gap:2px}.tab{padding:10px 6px}}
+
 </style>
 </head>
 <body>
 <header class="masthead">
   <div class="masthead-in">
     <div class="brand">
-      <h1>GTM Container Parser<span class="dot">_</span></h1>
-      <p>tags &middot; triggers &middot; variables &middot; consent &middot; audit</p>
+      <h1>GTM Viewer</h1>
+      <p>Container discovery and inspection</p>
     </div>
     <div class="stamp" id="stamp">
       <div class="cid"><small>Container</small><span id="stampId">&mdash;</span></div>
@@ -244,57 +292,57 @@ footer.app{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;fon
 
 <!-- ======================= INPUT ======================= -->
 <section id="inputPanel">
-  <div class="intro">
-    <h2>Decode any published Google Tag Manager container.</h2>
-    <p>Fetch a live container by ID, or paste the raw <code>gtm.js</code> source / a container export JSON. Everything is parsed locally in this page &mdash; nothing is uploaded anywhere.</p>
-  </div>
-  <div class="input-grid">
-    <div class="slot">
-      <h3><span class="k">01</span>Fetch by container ID</h3>
-      <p class="sub">Loads <span style="font-family:var(--mono)">googletagmanager.com/gtm.js?id=&hellip;</span> directly. If the browser blocks the cross-origin request, a fallback route appears below.</p>
-      <input class="field" id="cidInput" placeholder="GTM-XXXXXXX" spellcheck="false" autocomplete="off">
-      <div class="row">
-        <button class="btn" id="fetchBtn">Fetch &amp; parse</button>
-        <button class="btn ghost" id="demoBtn" title="Load a built-in sample container">Try demo container</button>
-      </div>
-      <div class="status" id="fetchStatus"></div>
-      <div class="hintbox" id="fetchHint">
-        <b>Manual route (30 seconds):</b>
-        <ol>
-          <li>Open <a id="hintUrl" href="#" target="_blank" rel="noopener">the gtm.js URL</a> in a new tab</li>
-          <li>Select all (<kbd>Ctrl/Cmd&nbsp;A</kbd>) and copy</li>
-          <li>Paste into the box on the right and hit <b>Parse</b></li>
-        </ol>
-      </div>
+  <div class="intro"><h2>Inspect a website or container</h2><p>Discover tracking tags, triggers, variables and consent configurations in published GTM containers.</p></div>
+  <div class="slot">
+    <div class="source-tabs" aria-label="Input method">
+      <button class="source-tab" data-source="website" aria-pressed="true">Website URL</button>
+      <button class="source-tab" data-source="container" aria-pressed="false">Container ID</button>
+      <button class="source-tab" data-source="import" aria-pressed="false">Import source</button>
     </div>
-    <div class="slot">
-      <h3><span class="k">02</span>Paste source or export</h3>
-      <p class="sub">Accepts raw <b>gtm.js</b> contents (auto-extracts the data object) or a <b>GTM container export</b> (Admin &rarr; Export Container). Format is auto-detected.</p>
-      <textarea class="field" id="pasteInput" placeholder='var data = {"resource":{"version":"&hellip;"  &mdash;or&mdash;  {"exportFormatVersion": 2, "containerVersion": {&hellip;' spellcheck="false"></textarea>
-      <div class="row">
-        <button class="btn" id="parseBtn">Parse</button>
-        <input type="file" id="fileInput" accept=".js,.json,.txt" style="display:none">
-        <button class="btn ghost" id="fileBtn">Load file&hellip;</button>
-        <input class="field" id="cidOptional" placeholder="Container ID (optional)" style="flex:1;min-width:150px;max-width:220px" spellcheck="false">
-      </div>
+    <div class="source-pane" id="source-website">
+      <label for="websiteInput"><b>Website URL</b></label>
+      <p class="sub">Find GTM container references in a public page.</p>
+      <div class="input-action"><input class="field" id="websiteInput" type="text" inputmode="url" placeholder="https://www.example.com" spellcheck="false" autocomplete="off"><button class="btn" id="detectBtn">Detect containers</button></div>
+      <label class="relay-note"><input type="checkbox" id="allowRelay"> Allow public CORS relay (AllOrigins) if direct access fails. The website URL will be sent to that service. Use public pages only; avoid URLs containing private information.</label>
+      <div class="status" id="detectStatus" role="status" aria-live="polite"></div>
+      <div class="discovery-result" id="discoveryResults"></div>
+      <details class="manual-discovery"><summary>Scan pasted page source or detected IDs instead</summary>
+        <p>Copy the HTML from View Page Source, or paste GTM IDs detected in your browser's Network panel. This method stays local.</p>
+        <textarea class="field" id="websiteSource" placeholder="Paste page HTML or GTM IDs" spellcheck="false"></textarea>
+        <button class="btn ghost" id="scanSourceBtn">Find container IDs</button>
+      </details>
+    </div>
+    <div class="source-pane" id="source-container" hidden>
+      <label for="cidInput"><b>Container ID</b></label><p class="sub">Load the published container from Google Tag Manager.</p>
+      <div class="input-action"><input class="field" id="cidInput" placeholder="GTM-XXXXXXX" spellcheck="false" autocomplete="off"><button class="btn" id="fetchBtn">Inspect container</button></div>
+      <div class="status" id="fetchStatus" role="status" aria-live="polite"></div>
+      <div class="hintbox" id="fetchHint"><b>Manual import</b><ol>
+      <li>Open <a id="hintUrl" href="#" target="_blank" rel="noopener noreferrer">the gtm.js URL</a>.</li><li>Copy the full source.</li><li><button class="btn ghost small" data-source="import">Open import</button> and paste the source.</li></ol></div>
+    </div>
+    <div class="source-pane" id="source-import" hidden>
+      <label for="pasteInput"><b>Container source or export</b></label><p class="sub">Paste raw gtm.js or import a GTM JSON export. Format is detected automatically.</p>
+      <textarea class="field" id="pasteInput" placeholder="Paste gtm.js or GTM JSON" spellcheck="false"></textarea>
+      <div class="row"><button class="btn" id="parseBtn">Inspect source</button><input type="file" id="fileInput" accept=".js,.json,.txt" hidden><button class="btn ghost" id="fileBtn">Load file</button><input class="field" id="cidOptional" aria-label="Optional container ID" placeholder="Container ID (optional)" style="flex:1;min-width:150px;max-width:220px" spellcheck="false"></div>
       <div class="status" id="parseStatus"></div>
     </div>
+    <div class="parse-error" id="parseError" role="alert"></div>
+    <div class="row"><button class="btn ghost small" id="demoBtn">Try demo container</button></div>
   </div>
-  <div class="parse-error" id="parseError"></div>
-  <p class="privacy"><b>Privacy:</b> parsing happens 100% in your browser. No container data leaves this page. The optional CORS-relay fetch only ever touches the public gtm.js file.</p>
+  <p class="privacy">Parsing and manual imports remain local. Online lookup retrieves public source from the destination or a public relay. Website discovery does not execute page scripts or verify that tags fire.</p>
 </section>
 
 <!-- ======================= WORKSPACE ======================= -->
 <section id="workspace">
   <div class="toolbar">
     <div class="bar">
-      <button class="btn ghost small" id="resetBtn">&larr; New container</button>
-      <div class="search"><input id="q" placeholder="filter entities&hellip;  (press / to focus)" autocomplete="off"></div>
+      <button class="btn ghost small" id="resetBtn">&larr; New inspection</button><select class="field source-switch" id="containerSwitch" aria-label="Switch detected container" hidden></select>
+      <div class="search"><input id="q" aria-label="Search entities" placeholder="Search tags, triggers, variables..." autocomplete="off"></div>
       <div class="spacer"></div>
-      <button class="btn small" id="exportReportBtn" title="Standalone HTML audit report">Export audit (HTML)</button>
-      <button class="btn ghost small" id="exportCsvBtn">Tags CSV</button>
-      <button class="btn ghost small" id="exportJsonBtn">JSON</button>
-      <button class="btn ghost small" id="printBtn">Print</button>
+      <details class="export-menu"><summary class="btn ghost small">Export ▾</summary><div class="export-items">
+      <button class="btn ghost small" id="exportReportBtn">Audit report (HTML)</button>
+      <button class="btn ghost small" id="exportCsvBtn">Tags (CSV)</button>
+      <button class="btn ghost small" id="exportJsonBtn">Parsed JSON</button>
+      <button class="btn ghost small" id="printBtn">Print</button></div></details>
     </div>
     <nav class="tabs" id="tabs">
       <button class="tab on" data-tab="overview">Overview</button>
@@ -1240,9 +1288,11 @@ function sect(title, inner){ return '<div class="sect"><h4>'+title+'</h4>'+inner
 
 /* --- cards --- */
 function tagCard(t, model){
+  var firingNames=t.firing.map(function(id){var e=model.byId[id];return e?e.name:id;});
+  var preview=firingNames.length?firingNames.slice(0,2).join(' · ')+(firingNames.length>2?' +'+(firingNames.length-2)+' more':''):'No firing trigger in parsed source';
   var worst=worstFlag(t.flags);
   var head='<div class="idx">#'+esc(t.advanced.tagId||t.num)+'</div>'
-    +'<div class="nm">'+(t.generatedName?'<span class="gen">'+esc(t.name)+'</span>':esc(t.name))+'</div>'
+    +'<div class="nm">'+(t.generatedName?'<span class="gen">'+esc(t.name)+'</span>' :esc(t.name))+'<span class="row-preview" title="'+esc(firingNames.join(', '))+'">Fires on: '+esc(preview)+'</span></div>'
     +'<span class="tbadge cat-'+t.category+'">'+esc(t.typeLabel)+'</span>'
     +t.vendor.map(function(v){return '<span class="tbadge cat-other">'+esc(v)+'</span>';}).join('')
     +(t.advanced.paused?'<span class="sbadge s-paused">paused</span>':'')
@@ -1273,7 +1323,7 @@ function tagCard(t, model){
 function triggerCard(t, model){
   var worst=worstFlag(t.flags);
   var head='<div class="idx">T'+esc(t.num)+'</div>'
-    +'<div class="nm">'+(t.generatedName?'<span class="gen">'+esc(t.name)+'</span>':esc(t.name))+'</div>'
+    +'<div class="nm">'+(t.generatedName?'<span class="gen">'+esc(t.name)+'</span>':esc(t.name))+'<span class="row-preview">'+t.fires.length+' firing tag(s) · '+t.blocks.length+' blocked tag(s)</span></div>'
     +'<span class="tbadge cat-custom">'+esc(t.typeLabel)+'</span>'
     +(t.builtIn?'<span class="sbadge s-low">built-in</span>':'')
     +(worst?'<span class="sbadge s-'+worst+'">'+t.flags.length+' issue'+(t.flags.length>1?'s':'')+'</span>':'')
@@ -1292,7 +1342,7 @@ function variableCard(v, model){
   var worst=worstFlag(v.flags);
   var usedTotal=v.usedByTags.length+v.usedByTriggers.length+v.usedByVars.length;
   var head='<div class="idx">V'+esc(v.num)+'</div>'
-    +'<div class="nm">'+(v.generatedName?'<span class="gen">'+esc(v.name)+'</span>':esc(v.name))+'</div>'
+    +'<div class="nm">'+(v.generatedName?'<span class="gen">'+esc(v.name)+'</span>':esc(v.name))+'<span class="row-preview">Used by '+usedTotal+' entities</span></div>'
     +'<span class="tbadge cat-google">'+esc(v.typeLabel)+'</span>'
     +(v.builtIn?'<span class="sbadge s-low">built-in</span>':'')
     +(v.ghost?'<span class="sbadge s-high">undefined</span>':'')
@@ -1317,7 +1367,7 @@ function renderOverview(m){
   var s=m.stats, h=m.health;
   var sevCount={high:0,med:0,low:0,info:0};
   m.issues.forEach(function(i){sevCount[i.sev]++;});
-  var html='';
+  var html='<div class="panelbox"><h3>Inspection summary</h3><div class="htext">'+esc(m.containerId)+' · '+esc(m.sourceLabel)+' · '+m.issues.length+' audit findings. Open a tab for the full configuration. Published source may omit original names and unpublished settings.</div></div>';
   html+='<div class="ov-grid">'
     +'<div class="tile"><div class="v">'+s.tagCount+'</div><div class="l">Tags'+(s.systemCount?' (+'+s.systemCount+' system)':'')+'</div></div>'
     +'<div class="tile"><div class="v">'+s.triggerCount+'</div><div class="l">Triggers</div></div>'
@@ -1572,6 +1622,90 @@ function modelJSON(m){
 /* =====================================================================
    [10] INPUT HANDLING + WIRING
    ===================================================================== */
+
+var discovery={ids:[],request:0,busy:false};
+function discoverIds(source){
+  source=String(source||"");
+  const found=new Map(),re=/\bGTM-[A-Z0-9]{4,10}\b/gi;
+  for(const match of source.matchAll(re)){
+    const id=match[0].toUpperCase();
+    const context=source.slice(Math.max(0,match.index-180),match.index+id.length+100);
+    const signal=/gtm\.js|ns\.html|googletagmanager|dataLayer/i.test(context);
+    const prior=found.get(id);
+    found.set(id,{id,signal:signal||(prior&&prior.signal)||false});
+  }
+  return [...found.values()].sort((a,b)=>Number(b.signal)-Number(a.signal)||a.id.localeCompare(b.id));
+}
+function normalizeWebsite(raw){
+  var v=String(raw||'').trim();
+  if(!v)throw Error('Enter a public website URL.');
+  var u=new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(v)?v:'https://'+v);
+  if(!['https:','http:'].includes(u.protocol)||u.username||u.password||!u.hostname.includes('.')||/^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(u.hostname))throw Error('Enter a public HTTP or HTTPS website without credentials.');
+  u.hash='';return u.href;
+}
+function setSource(name){
+  document.querySelectorAll('.source-pane').forEach(function(p){p.hidden=p.id!=='source-'+name;});
+  document.querySelectorAll('.source-tab').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.source===name));});
+}
+async function fetchPageText(url){
+  var controller=new AbortController(),timer=setTimeout(function(){controller.abort();},12000);
+  try{
+    var response=await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!response.ok)throw Error('HTTP '+response.status);
+    var result=await response.text();
+    if(result.length>8000000)throw Error('Page source exceeds scan limit.');
+    return result;
+  }finally{clearTimeout(timer);}
+}
+function syncContainerSwitch(id){
+  var sel=$('containerSwitch');sel.replaceChildren();
+  var ids=discovery.ids.map(function(x){return x.id;});
+  sel.hidden=ids.length<2||ids.indexOf(id)<0;
+  if(!sel.hidden){ids.forEach(function(cid){var o=document.createElement('option');o.value=cid;o.textContent=cid;sel.appendChild(o);});sel.value=id;}
+}
+function inspectDiscovered(id){
+  $('cidInput').value=id;
+  $('cidOptional').value=id;
+  setSource('container');
+  $('workspace').classList.remove('on');
+  $('inputPanel').style.display='';
+  $('stamp').classList.remove('on');
+  fetchContainer();
+}
+function showDetected(source,auto){
+  discovery.ids=discoverIds(source);
+  var root=$('discoveryResults');root.replaceChildren();
+  var st=$('detectStatus');
+  if(!discovery.ids.length){setStatus(st,'No GTM IDs found in the supplied source. GTM may be injected after the page loads or after consent. Try browser Network inspection or enter an ID manually.','err');return;}
+  setStatus(st,discovery.ids.length+' unique container reference(s) found. References do not prove execution.','ok');
+  discovery.ids.forEach(function(item){
+    var b=document.createElement('button');b.type='button';b.className='container-choice';
+    var span=document.createElement('span'),strong=document.createElement('strong'),small=document.createElement('small');
+    strong.textContent=item.id;small.textContent=item.signal?'GTM-related source reference':'ID string in source';span.append(strong,small);
+    var action=document.createElement('span');action.textContent='Inspect →';b.append(span,action);
+    b.addEventListener('click',function(){inspectDiscovered(item.id);});root.appendChild(b);
+  });
+  if(auto&&discovery.ids.length===1)inspectDiscovered(discovery.ids[0].id);
+}
+async function detectWebsite(){
+  if(discovery.busy)return;
+  var st=$('detectStatus'),btn=$('detectBtn'),url;
+  try{url=normalizeWebsite($('websiteInput').value);}catch(err){setStatus(st,err.message,'err');return;}
+  var request=++discovery.request;discovery.busy=true;btn.disabled=true;discovery.ids=[];$('discoveryResults').replaceChildren();
+  setStatus(st,'Scanning public page source…');
+  try{
+    var source;
+    try{source=await fetchPageText(url);}catch(err){
+      if(request!==discovery.request)return;
+      if(!$('allowRelay').checked)throw Error('Direct access failed. Enable the optional public relay and retry, or paste page source below.');
+      setStatus(st,'Direct access failed. Trying the public relay…');
+      source=await fetchPageText('https://api.allorigins.win/raw?url='+encodeURIComponent(url));
+    }
+    if(request===discovery.request)showDetected(source,true);
+  }catch(err){if(request===discovery.request)setStatus(st,err.message+' If the site blocks access, use the manual option.','err');}
+  finally{discovery.busy=false;btn.disabled=false;}
+}
+
 function normalizeId(raw){
   var v=String(raw||'').trim().toUpperCase();
   if(!v) return null;
@@ -1592,7 +1726,7 @@ function tryParse(text, id){
   }
 }
 function loadModel(model){
-  APP.model=model; model._vn=null;
+  APP.model=model; model._vn=null; $('q').value=''; $('flaggedOnly').checked=false; $('showSystem').checked=false; $('hideBuiltins').checked=false; $('unusedOnly').checked=false; syncContainerSwitch(model.containerId);
   $('inputPanel').style.display='none';
   $('workspace').classList.add('on');
   renderAll();
@@ -1611,8 +1745,7 @@ function fetchContainer(){
   var finish=function(text){
     btn.disabled=false;
     if(text && text.indexOf('resource')>=0){
-      setStatus(st,'Fetched '+(text.length/1024).toFixed(0)+' KB \u2014 parsed.','ok');
-      tryParse(text, id);
+      if(tryParse(text,id)){setStatus(st,'Container parsed.','ok');}else{setStatus(st,'Source received but could not be parsed. Try manual import.','err');hint.classList.add('on');}
     } else if(text!==null){
       setStatus(st,'Got a response, but it does not look like gtm.js \u2014 the container may not exist or is not published.','err');
       hint.classList.add('on');
@@ -1621,12 +1754,11 @@ function fetchContainer(){
       hint.classList.add('on');
     }
   };
-  fetch(url).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
+  fetchPageText(url)
     .then(finish)
     .catch(function(){
       setStatus(st,'Direct fetch blocked \u2014 trying public CORS relay (only ever touches this public gtm.js URL)\u2026');
-      fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(url))
-        .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
+      fetchPageText('https://api.allorigins.win/raw?url='+encodeURIComponent(url))
         .then(finish)
         .catch(function(){ finish(null); });
     });
@@ -1654,6 +1786,11 @@ function initApp(){
     if(t.hasAttribute('data-toggle')){ var c=document.getElementById('card-'+t.getAttribute('data-toggle')); if(c) c.classList.toggle('open'); return; }
     if(t.classList.contains('tab')) switchTab(t.getAttribute('data-tab'));
   });
+  document.querySelectorAll('[data-source]').forEach(function(b){b.addEventListener('click',function(){discovery.request++;setSource(b.dataset.source);if(b.dataset.source==='container'&&this.classList.contains('source-tab'))discovery.ids=[];});});
+  $('detectBtn').addEventListener('click',detectWebsite);
+  $('websiteInput').addEventListener('keydown',function(e){if(e.key==='Enter')detectWebsite();});
+  $('scanSourceBtn').addEventListener('click',function(){discovery.request++;showDetected($('websiteSource').value,true);});
+  $('containerSwitch').addEventListener('change',function(){inspectDiscovered(this.value);});
   $('fetchBtn').addEventListener('click', fetchContainer);
   $('cidInput').addEventListener('keydown', function(e){ if(e.key==='Enter') fetchContainer(); });
   $('demoBtn').addEventListener('click', function(){ $('cidOptional').value=''; tryParse(buildDemoText(), 'GTM-DEMO123'); });
@@ -1667,6 +1804,7 @@ function initApp(){
     this.value='';
   });
   $('resetBtn').addEventListener('click', function(){
+    APP.model=null; discovery.request++; discovery.ids=[]; $('discoveryResults').replaceChildren(); setStatus($('detectStatus'),''); setSource('website');
     $('workspace').classList.remove('on');
     $('inputPanel').style.display='';
     $('stamp').classList.remove('on');
