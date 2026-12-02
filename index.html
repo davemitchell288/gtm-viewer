@@ -260,7 +260,7 @@ footer.app{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;fon
 .wirechips{padding-left:0}.wire{grid-template-columns:125px 1fr}.kv{font:13px/1.5 var(--body)}.kv td:first-child{white-space:normal;width:200px}
 .chip{font:12px var(--body);border-radius:5px}.issue .ih b{font:650 14px var(--body)}.issue .rec::before{font:600 11px var(--body);letter-spacing:0}
 .export-menu{position:relative}.export-menu summary{cursor:pointer;list-style:none}.export-menu summary::-webkit-details-marker{display:none}.export-items{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:grid;min-width:180px;padding:7px;gap:5px;background:white;border:1px solid var(--line);border-radius:9px;box-shadow:0 8px 24px #17243a20}
-.export-items .btn{text-align:left}.source-switch{max-width:240px;padding:6px 10px;font:13px var(--body);width:auto}
+.export-items .btn{text-align:left}.status:empty{display:none}
 @media(max-width:600px){.wrap,.masthead-in{padding-left:15px;padding-right:15px}#inputPanel{margin-top:15px}.slot{padding:17px}.intro h2{font-size:24px}.input-action{flex-wrap:wrap}.input-action .field{flex-basis:100%}.card .nm{min-width:0;flex-basis:70%}.wire{grid-template-columns:1fr}.kv td:first-child{width:37%}.bars .bar-row{grid-template-columns:minmax(0,1.3fr) 1fr 30px}.tabs{gap:2px}.tab{padding:10px 6px}}
 
 
@@ -1546,9 +1546,18 @@ function quantcastReview(model){
     const spa=allTags.some(history);
     if(spa&&livePages.length&&!livePages.some(r=>r.history))add('spa','Review virtual PageViews','History-change triggers exist elsewhere in this container but not on recognized Live Tag PageView tags.','If this is an SPA, verify navigation tracking and consider a history-change or explicit virtual-pageview trigger if required. Avoid duplicate initial PageViews.',livePages.map(r=>r.id));
   }
-  const otherConversions=allTags.filter(t=>!(t.advanced&&t.advanced.paused)&&!rows.some(r=>r.id===t.id)&&/^(?:awct|fls|flc|gaawe)$/.test(t.rawType||'')&&triggers(t).some(g=>/purchase|order.confirm|checkout.complete|conversion|lead|sign.?up|register/i.test([g.eventName,g.name,...list(g.conditions).map(c=>c.right)].join(' '))));
+  const conversionPattern=/purchase|order[\s_-]*confirm|checkout[\s_-]*complete|conversion|generate[\s_-]*lead|\blead\b|sign[\s_-]*up|register|registration|complete[\s_-]*payment|first[\s_-]*time[\s_-]*deposit/i;
+  const otherConversions=allTags.filter(t=>{
+    if((t.advanced&&t.advanced.paused)||rows.some(r=>r.id===t.id))return false;
+    const known=/^(?:awct|fls|flc|gaawe)$/.test(t.rawType||'')||list(t.vendor).some(v=>['Meta Pixel','TikTok Pixel','Microsoft UET','LinkedIn Insight','Snap Pixel','Google Ads','DoubleClick / Floodlight'].includes(v));
+    if(!known)return false;
+    const triggerEvidence=triggers(t).some(g=>conversionPattern.test([g.eventName,g.name,...list(g.conditions).map(c=>c.right)].join(' ')));
+    const explicitEvent=list(t.params).some(p=>/^(?:eventName|event_name|event|activityTag|activity)$/.test(p.key)&&conversionPattern.test(p.val))||
+      /(?:fbq\s*\(\s*['"]track(?:Custom)?['"]\s*,\s*['"](?:Purchase|Lead|CompleteRegistration)['"]|ttq\.track\s*\(\s*['"](?:Purchase|CompletePayment|SubmitForm|CompleteRegistration)['"])/i.test(t.code&&t.code.text||'');
+    return triggerEvidence||explicitEvent;
+  });
   const unmatched=otherConversions.filter(t=>t.firing.length&&!active.some(r=>r.labels.some(l=>/^_fp\.event\./i.test(l)&&!isPage(l))&&r.firing.some(f=>t.firing.includes(f))));
-  if(unmatched.length)add('other','Explore existing conversion triggers',unmatched.length+' other Google Ads, Floodlight or GA4 tag(s) use conversion-like triggers without a recognized Quantcast conversion tag sharing the same trigger ID.','If these events align with the campaign objective, consider reusing the existing trigger and relevant data layer variables for Quantcast. Different trigger IDs can represent equivalent logic; verify before proposing new tags.',unmatched.map(t=>t.id));
+  if(unmatched.length)add('other','Explore existing conversion triggers',unmatched.length+' other advertising or analytics tag(s) have conversion-like triggers or recognizable conversion events without a recognized Quantcast conversion tag sharing the same trigger ID.','If these events align with the campaign objective, consider reusing the existing trigger and relevant data layer variables for Quantcast. Different trigger IDs can represent equivalent logic; verify before proposing new tags.',unmatched.map(t=>t.id));
   if(!active.length&&rows.length)add('unclassified','Verify possible Quantcast references','Only paused or unconfirmed Quantcast-related references were found.','Inspect the matching tags and referenced variables. Custom templates and dynamic code may not expose complete implementation details.',rows.map(r=>r.id));
   return {rows,pcodes,events,findings,activeCount:active.length};
 }
