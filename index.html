@@ -244,13 +244,6 @@ footer.app{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;fon
 .input-action{display:flex;gap:9px;align-items:center}.input-action .field{flex:1;min-width:0}
 .btn{background:var(--acc);border-color:var(--acc);font:600 13px var(--body);letter-spacing:0;padding:10px 15px;white-space:nowrap}
 .btn:hover{background:#1947b3}.btn.ghost{color:var(--muted);border-color:var(--line);background:#fff}.btn.ghost:hover{background:var(--panel2)}
-.relay-note{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:12px;margin:13px 0}
-.relay-note input{margin-top:3px}.manual-discovery{margin-top:14px;font-size:13px;color:var(--muted)}
-.manual-discovery textarea{margin-top:10px;min-height:110px}.manual-discovery summary{cursor:pointer}
-.discovery-result{margin-top:16px}.discovery-result:empty{display:none}
-.container-choice{display:flex;width:100%;text-align:left;justify-content:space-between;align-items:center;padding:13px;margin:8px 0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-.container-choice:hover{border-color:var(--acc);background:var(--acc-bg)}
-.container-choice small{display:block;color:var(--muted);font-weight:400}.container-choice strong{font-family:var(--mono)}
 .privacy{font:12px/1.6 var(--body)}
 .toolbar{padding-top:12px}.toolbar .bar{gap:8px}.tabs{gap:12px}
 .tab{border:0;background:transparent;padding:12px 9px;font:600 14px var(--body);letter-spacing:0;text-transform:none}
@@ -268,7 +261,6 @@ footer.app{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;fon
 .chip{font:12px var(--body);border-radius:5px}.issue .ih b{font:650 14px var(--body)}.issue .rec::before{font:600 11px var(--body);letter-spacing:0}
 .export-menu{position:relative}.export-menu summary{cursor:pointer;list-style:none}.export-menu summary::-webkit-details-marker{display:none}.export-items{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:grid;min-width:180px;padding:7px;gap:5px;background:white;border:1px solid var(--line);border-radius:9px;box-shadow:0 8px 24px #17243a20}
 .export-items .btn{text-align:left}.source-switch{max-width:240px;padding:6px 10px;font:13px var(--body);width:auto}
-.source-switch[hidden]{display:none}.status:empty{display:none}
 @media(max-width:600px){.wrap,.masthead-in{padding-left:15px;padding-right:15px}#inputPanel{margin-top:15px}.slot{padding:17px}.intro h2{font-size:24px}.input-action{flex-wrap:wrap}.input-action .field{flex-basis:100%}.card .nm{min-width:0;flex-basis:70%}.wire{grid-template-columns:1fr}.kv td:first-child{width:37%}.bars .bar-row{grid-template-columns:minmax(0,1.3fr) 1fr 30px}.tabs{gap:2px}.tab{padding:10px 6px}}
 
 
@@ -294,6 +286,16 @@ pre.code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overf
 .tag-filter{min-width:130px}.controls{gap:12px}.status{overflow-wrap:anywhere}.source-tabs .source-tab{flex:1}
 @media(max-width:600px){#inspector{width:100vw}.inspector-top{padding:14px 16px}#inspectorBody{padding:0 16px 20px}.card-h,.list-heading{grid-template-columns:45px minmax(0,1fr) 18px;gap:8px}.card-h>.tbadge{grid-column:2;grid-row:2}.card-h>.caret{grid-column:3;grid-row:1}.list-heading span:nth-child(3){display:none}#inspectorBody .wire{grid-template-columns:1fr}.code-line{grid-template-columns:2.2em minmax(0,1fr);gap:5px}pre.code{font-size:12px}}
 @media print{#inspector{display:none!important}.card-h{break-inside:avoid}.list-heading{display:none}}
+
+/* Optional vendor-specific review */
+.qc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.qc-top h2{margin:0 0 5px;font:650 21px var(--body)}.qc-top p{margin:0;color:var(--muted);max-width:740px;font-size:13px}
+.qc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.qc-grid .tile{min-width:0}.qc-grid .tile .l{line-height:1.35}
+.qc-inventory{display:grid;gap:8px}.qc-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 24px;gap:12px;align-items:start;text-align:left;width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--ink)}.qc-row:hover{border-color:var(--acc);background:#f8faff}.qc-row strong,.qc-row small,.qc-row span{overflow-wrap:anywhere;min-width:0}.qc-row small{display:block;color:var(--muted);font:12px/1.5 var(--body)}.qc-row .qc-fields{font:12px/1.5 var(--body);color:var(--muted)}
+.qc-rec{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:10px;background:#fff}.qc-rec h4{margin:0 0 6px;font:650 15px var(--body)}.qc-rec p{font-size:13px;margin:6px 0;color:var(--muted)}.qc-rec .qc-action{color:var(--ink);font-weight:500}.qc-rec .chipflow{margin-top:9px}
+.qc-note{font:12px/1.6 var(--body);color:var(--muted)}.qc-pcodes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.qc-pcodes code{background:var(--panel2);border:1px solid var(--line);padding:4px 8px;border-radius:5px;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:650px){.qc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qc-row{grid-template-columns:minmax(0,1fr) 16px}.qc-row .qc-fields{grid-column:1;grid-row:2}.qc-row .caret{grid-column:2;grid-row:1}}
 </style>
 </head>
 <body>
@@ -301,7 +303,7 @@ pre.code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overf
   <div class="masthead-in">
     <div class="brand">
       <h1>GTM Viewer</h1>
-      <p>Container discovery and inspection</p>
+      <p>Container inspection and audit</p>
     </div>
     <div class="stamp" id="stamp">
       <div class="cid"><small>Container</small><span id="stampId">&mdash;</span></div>
@@ -315,25 +317,11 @@ pre.code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overf
 
 <!-- ======================= INPUT ======================= -->
 <section id="inputPanel">
-  <div class="intro"><h2>Inspect a website or container</h2><p>Discover tracking tags, triggers, variables and consent configurations in published GTM containers.</p></div>
+  <div class="intro"><h2>Inspect a GTM container</h2><p>Discover tracking tags, triggers, variables and consent configurations in published GTM containers.</p></div>
   <div class="slot">
     <div class="source-tabs" aria-label="Input method">
       <button class="source-tab" data-source="container" aria-pressed="true">Container ID</button>
-      <button class="source-tab" data-source="website" aria-pressed="false">Website URL</button>
       <button class="source-tab" data-source="import" aria-pressed="false">Import source</button>
-    </div>
-    <div class="source-pane" id="source-website" hidden>
-      <label for="websiteInput"><b>Website URL</b></label>
-      <p class="sub">Find GTM container references in a public page.</p>
-      <div class="input-action"><input class="field" id="websiteInput" type="text" inputmode="url" placeholder="https://www.example.com" spellcheck="false" autocomplete="off"><button class="btn" id="detectBtn">Detect containers</button></div>
-      <label class="relay-note"><input type="checkbox" id="allowRelay"> Allow public CORS relay (AllOrigins) if direct access fails. The website URL will be sent to that service. Use public pages only; avoid URLs containing private information.</label>
-      <div class="status" id="detectStatus" role="status" aria-live="polite"></div>
-      <div class="discovery-result" id="discoveryResults"></div>
-      <details class="manual-discovery"><summary>Scan pasted page source or detected IDs instead</summary>
-        <p>Copy the HTML from View Page Source, or paste GTM IDs detected in your browser's Network panel. This method stays local.</p>
-        <textarea class="field" id="websiteSource" placeholder="Paste page HTML or GTM IDs" spellcheck="false"></textarea>
-        <button class="btn ghost" id="scanSourceBtn">Find container IDs</button>
-      </details>
     </div>
     <div class="source-pane" id="source-container">
       <label for="cidInput"><b>Container ID</b></label><p class="sub">Load the published container from Google Tag Manager.</p>
@@ -351,14 +339,14 @@ pre.code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overf
     <div class="parse-error" id="parseError" role="alert"></div>
     <div class="row"><button class="btn ghost small" id="demoBtn">Try demo container</button></div>
   </div>
-  <p class="privacy">Parsing and manual imports remain local. Online lookup retrieves public source from the destination or a public relay. Website discovery does not execute page scripts or verify that tags fire.</p>
+  <p class="privacy">Parsing and manual imports stay local. GTM ID lookup retrieves the public gtm.js source directly or through a public relay.</p>
 </section>
 
 <!-- ======================= WORKSPACE ======================= -->
 <section id="workspace">
   <div class="toolbar">
     <div class="bar">
-      <button class="btn ghost small" id="resetBtn">&larr; New inspection</button><select class="field source-switch" id="containerSwitch" aria-label="Switch detected container" hidden></select>
+      <button class="btn ghost small" id="resetBtn">&larr; New inspection</button>
       <div class="search"><input id="q" aria-label="Search entities" placeholder="Search tags, triggers, variables..." autocomplete="off"></div>
       <div class="spacer"></div>
       <details class="export-menu"><summary class="btn ghost small">Export ▾</summary><div class="export-items">
@@ -372,7 +360,7 @@ pre.code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overf
       <button class="tab" data-tab="tags">Tags<span class="n" id="nTags"></span></button>
       <button class="tab" data-tab="triggers">Triggers<span class="n" id="nTriggers"></span></button>
       <button class="tab" data-tab="variables">Variables<span class="n" id="nVariables"></span></button>
-      <button class="tab" data-tab="audit">Audit<span class="n" id="nIssues"></span></button>
+      <button class="tab" data-tab="audit">Audit<span class="n" id="nIssues"></span></button><button class="tab" data-tab="quantcast">Quantcast<span class="n" id="nQC"></span></button>
     </nav>
   </div>
 
@@ -402,7 +390,7 @@ pre.code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overf
     <div class="list-heading" aria-hidden="true"><span>ID</span><span>Variable / usage</span><span>Type</span><span></span></div><div id="variableList"></div>
   </div>
 
-  <div class="view" id="view-audit"></div>
+  <div class="view" id="view-audit"></div><div class="view" id="view-quantcast"></div>
 </section>
 
 <footer class="app">
@@ -1470,6 +1458,119 @@ function renderVariables(m){
   $('varCount').textContent=list.length+' shown';
   $('variableList').innerHTML=list.length?list.map(function(v){return variableCard(v,m);}).join(''):'<div class="empty">no variables match the current filters</div>';
 }
+function quantcastReview(model){
+  const uniq=a=>[...new Set(a)];
+  const list=(v)=>Array.isArray(v)?v:[];
+  const textOf=e=>[e.code&&e.code.text,...list(e.params).flatMap(p=>[p.key,p.val])].filter(x=>x!=null).join('\n');
+  const qcSignal=/(?:quantserve\.com|quantcount\.com|_qevents\b)/i;
+  const nameSignal=/\bquantcast\b/i;
+  const codes=s=>uniq(String(s||'').match(/\bp-[A-Za-z0-9_-]{6,32}(?![A-Za-z0-9_-])/g)||[]).filter(v=>!/^p-(?:X+|0+|YOUR[-_]?PCODE|INSERT[-_]?PCODE)$/i.test(v));
+  const decode=s=>{s=String(s||'').replace(/&amp;/gi,'&');try{return decodeURIComponent(s)}catch{return s}};
+  const hasField=(s,key)=>new RegExp('(?:^|[\\s,{;?&])["\\\']?'+key+'["\\\']?\\s*[:=]','i').test(s);
+  function resolveConstantRefs(s){
+    return String(s||'').replace(/\{\{([^{}]+)\}\}/g,(all,name)=>{
+      const vs=list(model.variables).filter(v=>v.name===name.trim()&&v.rawType==='c');
+      if(vs.length!==1)return all;
+      const p=list(vs[0].params).find(p=>p.key==='value');
+      return p&&typeof p.val==='string'&&!/\{\{/.test(p.val)?p.val:all;
+    });
+  }
+  function labels(s){
+    const out=[];
+    const re=/(?:^|[\s,{;?&])["']?labels["']?\s*[:=]\s*(?:"([^"\n]*)"|'([^'\n]*)'|([^&;"'\n}\s]+))/gi;
+    for(const m of s.matchAll(re)){
+      const val=(m[1]??m[2]??m[3]??'').trim();
+      if(val&&!/\{\{/.test(val))val.split(',').forEach(v=>{v=v.trim();if(v)out.push(v)});
+    }
+    return uniq(out);
+  }
+  const isPage=l=>/^_fp\.event\.pageview$/i.test(l);
+  const isPurchase=l=>/^_fp\.event\.(?:purchase(?:[\s_-]*(?:confirmation|complete|completed|success))?|order[\s_-]*confirmation|transaction|sales[\s_-]*confirmation)$/i.test(l);
+  const triggers=t=>list(t.firing).map(id=>model.byId[id]).filter(Boolean);
+  const broad=t=>triggers(t).some(g=>/^(?:Page View(?: \(legacy Always\))?|Initialization|DOM Ready|Window Loaded)$/i.test(g.typeLabel||'')&&list(g.conditions).length===0);
+  const history=t=>triggers(t).some(g=>/history/i.test(g.typeLabel||'')||/^gtm\.historyChange/i.test(g.eventName||''));
+  const allTags=list(model.tags).filter(t=>!t.system);
+  const rows=allTags.flatMap(t=>{
+    const own=decode(resolveConstantRefs(textOf(t)));
+    const deps=list(t.varRefs).map(id=>model.byId[id]).filter(Boolean);
+    const depText=deps.map(v=>decode(resolveConstantRefs(textOf(v)))).join('\n');
+    const signal=qcSignal.test(own),dependencySignal=qcSignal.test(depText);
+    if(!signal&&!dependencySignal&&!nameSignal.test(t.name||'')&&!list(t.vendor).includes('Quantcast'))return [];
+    const live=/_qevents\s*(?:\.\s*push|\[\s*['"]push['"]\s*\])\s*\(/i.test(own);
+    const base=/quantserve\.com\/quant\.js\b/i.test(own);
+    const image=/pixel\.quantserve\.com\/pixel(?:[\/;?]|$)/i.test(own)&&(!live||t.rawType==='img');
+    const lab=labels(own),pc=codes(own);
+    const varPc=deps.filter(v=>v.rawType==='c').flatMap(v=>codes(textOf(v)));
+    return [{id:t.id,name:t.name,type:base?(live?'Live Tag + loader':'Library loader'):live?'Live event':image?'Image Tag':'Unclassified',
+      confirmed:signal,base,live,image,labels:lab,pcodes:pc,dependencyCodes:uniq(varPc.filter(p=>!pc.includes(p))),
+      dynamic:/\b(?:qacct|labels)\b[^,\n;]{0,80}\{\{/i.test(own),
+      refresh:/["']?event["']?\s*:\s*["']refresh["']/i.test(own),
+      orderid:hasField(own,'orderid'),revenue:hasField(own,'revenue'),currency:hasField(own,'currency'),
+      page:lab.some(isPage),purchase:lab.some(isPurchase),paused:!!(t.advanced&&t.advanced.paused),
+      broad:broad(t),history:history(t),firing:list(t.firing),blocking:list(t.blocking),
+      triggerNames:triggers(t).map(g=>g.name),consent:t.consent&&t.consent.status||'UNKNOWN'}];
+  });
+  const active=rows.filter(r=>!r.paused&&r.confirmed);
+  const pcodes=uniq(active.flatMap(r=>r.pcodes)).sort();
+  const events=uniq(active.flatMap(r=>r.labels.filter(l=>/^_fp\.event\./i.test(l)))).sort();
+  const findings=[];
+  function add(id,title,evidence,action,ids){findings.push({id,title,evidence,action,ids:uniq(ids||[])});}
+  if(active.length){
+    const images=active.filter(r=>r.image);
+    if(images.length)add('image','Consider Live Tag instead of Image Tags',images.length+' tag(s) contain a Quantcast image endpoint.','Where JavaScript is permitted, assess migrating to the Live Tag for richer measurement and cookieless capabilities. Keep Image Tags where platform or consent constraints require them.',images.map(r=>r.id));
+    const liveEvents=active.filter(r=>r.live);
+    const loaders=active.filter(r=>r.base);
+    if(liveEvents.length&&!loaders.length)add('loader','Check where quant.js is initialized','Live event pushes are present, but no library loader was recognized in this container.','Verify the library is loaded before events, including any hardcoded, CMP-managed or other-container implementation.',liveEvents.map(r=>r.id));
+    const livePages=active.filter(r=>r.live&&r.page);
+    if(!livePages.length)add('pageview','Review Live Tag PageView coverage','No explicit Live Tag PageView label was recognized in the active Quantcast tags.','Confirm whether a sitewide PageView is implemented elsewhere or via dynamically generated labels. If absent and appropriate, consider a sitewide Live Tag.',active.map(r=>r.id));
+    else if(!livePages.some(r=>r.broad))add('coverage','Check sitewide PageView trigger coverage','Recognized Live Tag PageView tags have no obvious unfiltered page-load trigger.','Review the intended sitewide coverage and exclusions. Consent gating and scoped triggers may be intentional.',livePages.map(r=>r.id));
+    if(pcodes.length>1)add('pcodes','Review p-code strategy',pcodes.length+' distinct literal or constant-resolved p-codes were detected in active tags.','Check whether separation by market, brand or account is intentional. Consider consolidation only where account design, reporting and data governance permit it.',active.filter(r=>r.pcodes.length).map(r=>r.id));
+    const pageCodes=uniq(active.filter(r=>r.page).flatMap(r=>r.pcodes));
+    const missingPage=active.filter(r=>!r.page&&r.labels.some(l=>/^_fp\.event\./i.test(l))&&r.pcodes.length&&r.pcodes.every(p=>!pageCodes.includes(p)));
+    if(pageCodes.length&&missingPage.length)add('alignment','Check PageView and event p-code alignment','Some labeled event tags reference p-codes not seen on recognized PageView tags in this container.','Verify whether each conversion p-code has the intended sitewide signal or whether deliberate separate tracking is required.',missingPage.map(r=>r.id));
+    const purchases=active.filter(r=>r.purchase);
+    const missingParams=purchases.filter(r=>!r.orderid||!r.revenue);
+    if(missingParams.length)add('purchase','Review purchase data passback',missingParams.map(r=>r.name+': '+[!r.orderid?'orderid':null,!r.revenue?'revenue':null].filter(Boolean).join(' and ')+' not recognized').join('; ')+'.','For ecommerce use cases, consider passing a unique order ID and numeric transaction revenue. Validate values at runtime; not every conversion needs revenue.',missingParams.map(r=>r.id));
+    const nonstandard=active.filter(r=>r.labels.some(l=>!/^_fp\.(?:event|pcat)\./i.test(l)));
+    if(nonstandard.length)add('labels','Review label taxonomy','Some literal labels do not use recognized _fp.event. or _fp.pcat. prefixes.','Distinguish conversion event labels from legacy audience or custom labels. Standardize event naming where suitable without breaking existing audience or reporting definitions.',nonstandard.map(r=>r.id));
+    const refresh=active.filter(r=>r.live&&!r.refresh&&!r.base&&r.labels.some(l=>/^_fp\.event\./i.test(l)&&!isPage(l)));
+    if(refresh.length)add('refresh','Check event refresh behavior','Separate Live event tags have no explicit event:"refresh" recognized.','Compare the snippets with the current Live Tag implementation guidance and validate repeated events in the browser. Do not change tags solely on this static check.',refresh.map(r=>r.id));
+    const duplicates=[];
+    for(let i=0;i<active.length;i++)for(let j=i+1;j<active.length;j++){
+      const a=active[i],b=active[j];if(!a.pcodes.some(p=>b.pcodes.includes(p))||!a.labels.some(l=>b.labels.includes(l)&&/^_fp\.event\./i.test(l))||!a.firing.some(f=>b.firing.includes(f)))continue;
+      duplicates.push([a,b]);
+    }
+    if(duplicates.length)add('duplicate','Potential overlapping event tags',duplicates.length+' pair(s) share a recognized p-code, event label and firing trigger.','Inspect both tags and their blocking triggers, code branches and sequencing. Remove duplicates only after confirming the same event is actually emitted twice.',duplicates.flatMap(x=>x.map(r=>r.id)));
+    const consent=active.filter(r=>r.consent==='NOT_SET');
+    if(consent.length)add('consent','Validate CMP and consent integration',consent.length+' active tag(s) have no additional GTM consent requirement recorded.','Check consent handling through the CMP, GTM triggers and Live Tag behavior as appropriate. For image endpoints, verify they are consent-gated where required. No additional GTM consent setting alone is not proof of non-compliance.',consent.map(r=>r.id));
+    const spa=allTags.some(history);
+    if(spa&&livePages.length&&!livePages.some(r=>r.history))add('spa','Review virtual PageViews','History-change triggers exist elsewhere in this container but not on recognized Live Tag PageView tags.','If this is an SPA, verify navigation tracking and consider a history-change or explicit virtual-pageview trigger if required. Avoid duplicate initial PageViews.',livePages.map(r=>r.id));
+  }
+  const otherConversions=allTags.filter(t=>!(t.advanced&&t.advanced.paused)&&!rows.some(r=>r.id===t.id)&&/^(?:awct|fls|flc|gaawe)$/.test(t.rawType||'')&&triggers(t).some(g=>/purchase|order.confirm|checkout.complete|conversion|lead|sign.?up|register/i.test([g.eventName,g.name,...list(g.conditions).map(c=>c.right)].join(' '))));
+  const unmatched=otherConversions.filter(t=>t.firing.length&&!active.some(r=>r.labels.some(l=>/^_fp\.event\./i.test(l)&&!isPage(l))&&r.firing.some(f=>t.firing.includes(f))));
+  if(unmatched.length)add('other','Explore existing conversion triggers',unmatched.length+' other Google Ads, Floodlight or GA4 tag(s) use conversion-like triggers without a recognized Quantcast conversion tag sharing the same trigger ID.','If these events align with the campaign objective, consider reusing the existing trigger and relevant data layer variables for Quantcast. Different trigger IDs can represent equivalent logic; verify before proposing new tags.',unmatched.map(t=>t.id));
+  if(!active.length&&rows.length)add('unclassified','Verify possible Quantcast references','Only paused or unconfirmed Quantcast-related references were found.','Inspect the matching tags and referenced variables. Custom templates and dynamic code may not expose complete implementation details.',rows.map(r=>r.id));
+  return {rows,pcodes,events,findings,activeCount:active.length};
+}
+function renderQuantcast(m,showRecommendations){
+  var q=quantcastReview(m);
+  $('nQC').textContent=q.rows.length?' '+q.rows.length:'';
+  var html='<div class="panelbox"><div class="qc-top"><div><h2>Quantcast implementation</h2><p>Static inventory of recognizable Quantcast tags. Recommendations are optional and do not affect the general audit or health score.</p></div><button type="button" class="btn ghost" data-qc-review="'+(showRecommendations?'hide':'show')+'">'+(showRecommendations?'Hide recommendations':'Show recommendations')+'</button></div><div class="qc-grid">';
+  [[q.rows.length,'Matching tags'],[q.rows.filter(function(r){return r.live||r.base;}).length,'Live / library tags'],[q.rows.filter(function(r){return r.image;}).length,'Image tags'],[q.pcodes.length,'Recognized active p-codes']].forEach(function(x){html+='<div class="tile"><div class="v">'+x[0]+'</div><div class="l">'+x[1]+'</div></div>';});
+  html+='</div><h3>Recognized p-codes</h3><div class="qc-pcodes">'+(q.pcodes.length?q.pcodes.map(function(p){return '<code>'+esc(p)+'</code>';}).join(''):'<span class="qc-note">No active literal or constant-resolved p-codes found.</span>')+'</div><h3>Recognized event labels</h3><div class="chipflow">'+(q.events.length?q.events.map(function(l){return '<span class="chip"><span class="t">'+esc(l)+'</span></span>';}).join(''):'<span class="qc-note">No active literal event labels found.</span>')+'</div></div>';
+  if(showRecommendations){
+    html+='<div class="panelbox"><h3>Optional recommendations ('+q.findings.length+')</h3><p class="qc-note">Candidates for review, not confirmed faults. This tool cannot observe firing, platform account configuration, consent choices, external tags, server-side events or conversion volume.</p>';
+    if(!q.findings.length)html+='<p>No recommendation triggered by the available source. This does not certify the implementation.</p>';
+    q.findings.forEach(function(f){html+='<div class="qc-rec"><h4>'+esc(f.title)+'</h4><p><b>Evidence:</b> '+esc(f.evidence)+'</p><p class="qc-action">Consider: '+esc(f.action)+'</p><div class="chipflow">'+f.ids.map(function(id){return m.byId[id]?chipHTML(m.byId[id]):'';}).join('')+'</div></div>';});
+    html+='<p class="qc-note">Reference: <a href="https://help.quantcast.com/docs/implement-live-tag-with-google-tag-manager" target="_blank" rel="noopener">GTM implementation</a> · <a href="https://help.quantcast.com/docs/example-live-tag-implementations" target="_blank" rel="noopener">Live Tag examples</a> · <a href="https://help.quantcast.com/docs/advanced-installation-image-pixels-non-javascript" target="_blank" rel="noopener">Image Tag guidance</a>.</p></div>';
+  }
+  html+='<div class="panelbox"><h3>Tag inventory ('+q.rows.length+')</h3><div class="qc-inventory">';
+  if(!q.rows.length)html+='<p class="qc-note">No recognizable Quantcast tags in this container. Tags implemented outside this source or through opaque templates may not be visible.</p>';
+  q.rows.forEach(function(r){
+    html+='<button type="button" class="qc-row" data-nav="'+esc(r.id)+'" aria-haspopup="dialog"><span><strong>'+esc(r.name)+'</strong><small>'+esc(r.type)+(r.paused?' · Paused':'')+(!r.confirmed?' · Unconfirmed reference':'')+'</small><small>Fires on: '+esc(r.triggerNames.join(' · ')||'No recognized trigger')+'</small></span><span class="qc-fields"><b>P-code:</b> '+esc(r.pcodes.join(', ')||'Not resolved')+(r.dependencyCodes.length?'<small>Candidate variable values: '+esc(r.dependencyCodes.join(', '))+'</small>':'')+'<small><b>Labels:</b> '+esc(r.labels.join(', ')||'Not resolved')+'</small><small><b>Fields:</b> '+esc([r.orderid?'orderid':null,r.revenue?'revenue':null,r.currency?'currency':null].filter(Boolean).join(', ')||'None recognized')+'</small></span><span class="caret" aria-hidden="true">›</span></button>';
+  });
+  $('view-quantcast').innerHTML=html+'</div><p class="qc-note">Field presence is based on source text, not runtime values. Dynamic labels, identifiers and template implementations can be incomplete or unclassified.</p></div>';
+}
 function renderAudit(m){
   var h=m.health;
   var html='<div class="panelbox"><h3>Container health</h3><div class="healthbar">'
@@ -1512,7 +1613,7 @@ function renderAll(){
   sel.innerHTML='<option value="">All tag types</option>'+Object.keys(types).sort().map(function(t){return '<option>'+esc(t)+'</option>';}).join('');
   $('vendorFilter').innerHTML='<option value="">All vendors</option>'+Object.keys(m.stats.vendors).sort().map(function(v){return '<option>'+esc(v)+'</option>';}).join('');
   updateStamp(m);
-  renderOverview(m); renderTags(m); renderTriggers(m); renderVariables(m); renderAudit(m);
+  renderOverview(m); renderTags(m); renderTriggers(m); renderVariables(m); renderAudit(m); renderQuantcast(m,false);
   void flaggedTags;
 }
 function switchTab(name){
@@ -1663,90 +1764,10 @@ function modelJSON(m){
    [10] INPUT HANDLING + WIRING
    ===================================================================== */
 
-var discovery={ids:[],request:0,busy:false};
-function discoverIds(source){
-  source=String(source||"");
-  const found=new Map(),re=/\bGTM-[A-Z0-9]{4,10}\b/gi;
-  for(const match of source.matchAll(re)){
-    const id=match[0].toUpperCase();
-    const context=source.slice(Math.max(0,match.index-180),match.index+id.length+100);
-    const signal=/gtm\.js|ns\.html|googletagmanager|dataLayer/i.test(context);
-    const prior=found.get(id);
-    found.set(id,{id,signal:signal||(prior&&prior.signal)||false});
-  }
-  return [...found.values()].sort((a,b)=>Number(b.signal)-Number(a.signal)||a.id.localeCompare(b.id));
-}
-function normalizeWebsite(raw){
-  var v=String(raw||'').trim();
-  if(!v)throw Error('Enter a public website URL.');
-  var u=new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(v)?v:'https://'+v);
-  if(!['https:','http:'].includes(u.protocol)||u.username||u.password||!u.hostname.includes('.')||/^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(u.hostname))throw Error('Enter a public HTTP or HTTPS website without credentials.');
-  u.hash='';return u.href;
-}
 function setSource(name){
   document.querySelectorAll('.source-pane').forEach(function(p){p.hidden=p.id!=='source-'+name;});
   document.querySelectorAll('.source-tab').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.source===name));});
 }
-async function fetchPageText(url){
-  var controller=new AbortController(),timer=setTimeout(function(){controller.abort();},12000);
-  try{
-    var response=await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
-    if(!response.ok)throw Error('HTTP '+response.status);
-    var result=await response.text();
-    if(result.length>8000000)throw Error('Page source exceeds scan limit.');
-    return result;
-  }finally{clearTimeout(timer);}
-}
-function syncContainerSwitch(id){
-  var sel=$('containerSwitch');sel.replaceChildren();
-  var ids=discovery.ids.map(function(x){return x.id;});
-  sel.hidden=ids.length<2||ids.indexOf(id)<0;
-  if(!sel.hidden){ids.forEach(function(cid){var o=document.createElement('option');o.value=cid;o.textContent=cid;sel.appendChild(o);});sel.value=id;}
-}
-function inspectDiscovered(id){
-  closeInspector(); $('cidInput').value=id;
-  $('cidOptional').value=id;
-  setSource('container');
-  $('workspace').classList.remove('on');
-  $('inputPanel').style.display='';
-  $('stamp').classList.remove('on');
-  fetchContainer();
-}
-function showDetected(source,auto){
-  discovery.ids=discoverIds(source);
-  var root=$('discoveryResults');root.replaceChildren();
-  var st=$('detectStatus');
-  if(!discovery.ids.length){setStatus(st,'No GTM IDs found in the supplied source. GTM may be injected after the page loads or after consent. Try browser Network inspection or enter an ID manually.','err');return;}
-  setStatus(st,discovery.ids.length+' unique container reference(s) found. References do not prove execution.','ok');
-  discovery.ids.forEach(function(item){
-    var b=document.createElement('button');b.type='button';b.className='container-choice';
-    var span=document.createElement('span'),strong=document.createElement('strong'),small=document.createElement('small');
-    strong.textContent=item.id;small.textContent=item.signal?'GTM-related source reference':'ID string in source';span.append(strong,small);
-    var action=document.createElement('span');action.textContent='Inspect →';b.append(span,action);
-    b.addEventListener('click',function(){inspectDiscovered(item.id);});root.appendChild(b);
-  });
-  if(auto&&discovery.ids.length===1)inspectDiscovered(discovery.ids[0].id);
-}
-async function detectWebsite(){
-  if(discovery.busy)return;
-  var st=$('detectStatus'),btn=$('detectBtn'),url;
-  try{url=normalizeWebsite($('websiteInput').value);}catch(err){setStatus(st,err.message,'err');return;}
-  var request=++discovery.request;discovery.busy=true;btn.disabled=true;discovery.ids=[];$('discoveryResults').replaceChildren();
-  setStatus(st,'Scanning public page source…');
-  try{
-    var source;
-    try{source=await fetchPageText(url);}catch(err){
-      if(request!==discovery.request)return;
-      if(!$('allowRelay').checked)throw Error('Direct access failed. Enable the optional public relay and retry, or paste page source below.');
-      setStatus(st,'Direct access failed. Trying the public relay…');
-      try{source=await fetchPageText('https://api.allorigins.win/raw?url='+encodeURIComponent(url));}
-      catch(relayError){if(request!==discovery.request)return;setStatus(st,'Trying the alternate relay response format…');var payload=JSON.parse(await fetchPageText('https://api.allorigins.win/get?url='+encodeURIComponent(url)));source=payload.contents;if(typeof source!=='string')throw Error('Relay returned no page source');}
-    }
-    if(request===discovery.request)showDetected(source,true);
-  }catch(err){if(request===discovery.request)setStatus(st,err.message+' If the site blocks access, use the manual option.','err');}
-  finally{discovery.busy=false;btn.disabled=false;}
-}
-
 function normalizeId(raw){
   var v=String(raw||'').trim().toUpperCase();
   if(!v) return null;
@@ -1767,7 +1788,7 @@ function tryParse(text, id){
   }
 }
 function loadModel(model){
-  closeInspector(); APP.model=model; model._vn=null; $('q').value=''; $('flaggedOnly').checked=false; $('showSystem').checked=false; $('hideBuiltins').checked=false; $('unusedOnly').checked=false; syncContainerSwitch(model.containerId);
+  closeInspector(); APP.model=model; model._vn=null; $('q').value=''; $('flaggedOnly').checked=false; $('showSystem').checked=false; $('hideBuiltins').checked=false; $('unusedOnly').checked=false;
   $('inputPanel').style.display='none';
   $('workspace').classList.add('on');
   renderAll();
@@ -1827,8 +1848,9 @@ function copyCode(entId, btn){
 }
 function initApp(){
   document.addEventListener('click', function(ev){
-    var t=ev.target.closest('[data-copy],[data-raw],[data-nav],[data-toggle],.tab');
+    var t=ev.target.closest('[data-qc-review],[data-copy],[data-raw],[data-nav],[data-toggle],.tab');
     if(!t) return;
+    if(t.hasAttribute('data-qc-review')){if(APP.model)renderQuantcast(APP.model,t.dataset.qcReview==='show');return;}
     if(t.hasAttribute('data-copy')){ copyCode(t.getAttribute('data-copy'), t); return; }
     if(t.hasAttribute('data-raw')){var e=APP.model&&APP.model.byId[t.dataset.raw];if(e&&e.code){var raw=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',String(raw));t.textContent=raw?'Show formatted':'Show original';t.closest('.codewrap').querySelector('pre').innerHTML=codeLines(e.code,raw);}return;}
     if(t.hasAttribute('data-nav')){ navigateTo(t.getAttribute('data-nav')); return; }
@@ -1841,19 +1863,15 @@ function initApp(){
   $('inspectorWide').addEventListener('click',function(){var wide=d.classList.toggle('wide');this.setAttribute('aria-pressed',String(wide));this.textContent=wide?'Side panel':'Full width';});
   d.addEventListener('click',function(e){if(e.target===d){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeInspector();}});
   d.addEventListener('close',function(){document.body.style.overflow='';APP.inspectorId=null;APP.inspectorHistory=[];if(APP.inspectorFocus&&APP.inspectorFocus.isConnected)APP.inspectorFocus.focus();});
-  document.querySelectorAll('[data-source]').forEach(function(b){b.addEventListener('click',function(){discovery.request++;APP.fetchRequest++;setSource(b.dataset.source);if(b.dataset.source==='container'&&this.classList.contains('source-tab'))discovery.ids=[];});});
-  $('detectBtn').addEventListener('click',detectWebsite);
-  $('websiteInput').addEventListener('keydown',function(e){if(e.key==='Enter')detectWebsite();});
-  $('scanSourceBtn').addEventListener('click',function(){discovery.request++;showDetected($('websiteSource').value,true);});
-  $('containerSwitch').addEventListener('change',function(){inspectDiscovered(this.value);});
+  document.querySelectorAll('[data-source]').forEach(function(b){b.addEventListener('click',function(){APP.fetchRequest++;setSource(b.dataset.source);});});
   $('fetchBtn').addEventListener('click', fetchContainer);
   $('cidInput').addEventListener('keydown', function(e){ if(e.key==='Enter') fetchContainer(); });
-  $('demoBtn').addEventListener('click', function(){ APP.fetchRequest++; discovery.request++; discovery.ids=[]; $('cidOptional').value=''; tryParse(buildDemoText(), 'GTM-DEMO123'); });
-  $('parseBtn').addEventListener('click', function(){ APP.fetchRequest++; discovery.request++; discovery.ids=[]; tryParse($('pasteInput').value, null); });
+  $('demoBtn').addEventListener('click', function(){ APP.fetchRequest++; $('cidOptional').value=''; tryParse(buildDemoText(), 'GTM-DEMO123'); });
+  $('parseBtn').addEventListener('click', function(){ APP.fetchRequest++; tryParse($('pasteInput').value, null); });
   $('fileBtn').addEventListener('click', function(){ $('fileInput').click(); });
   $('fileInput').addEventListener('change', function(){
     var f=this.files && this.files[0]; if(!f) return;
-    var request=++APP.fetchRequest;discovery.request++;discovery.ids=[];
+    var request=++APP.fetchRequest;
     var rd=new FileReader();
     rd.onload=function(){if(request!==APP.fetchRequest)return; $('pasteInput').value=String(rd.result); tryParse(String(rd.result), null); };
     rd.onerror=function(){setStatus($('parseStatus'),'Could not read the file.','err');};
@@ -1861,7 +1879,7 @@ function initApp(){
     this.value='';
   });
   $('resetBtn').addEventListener('click', function(){
-    closeInspector(); APP.model=null; APP.fetchRequest++; discovery.request++; discovery.ids=[]; $('discoveryResults').replaceChildren(); setStatus($('detectStatus'),''); setSource('container');
+    closeInspector(); APP.model=null; APP.fetchRequest++; setSource('container');
     $('workspace').classList.remove('on');
     $('inputPanel').style.display='';
     $('stamp').classList.remove('on');
